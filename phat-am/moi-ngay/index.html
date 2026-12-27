@@ -182,6 +182,7 @@ ${me==='bo'?`<h2>Đoạn nghe</h2><div class="wl">${DOAN.map(x=>`<div class="row
 <p><b>Ôn giãn cách.</b> Trả lời đúng thì từ quay lại sau 1, 2, 4, 8, 16 rồi 35 ngày, sai thì mai gặp lại. Tổng hợp 48 thí nghiệm học ngoại ngữ cho thấy ôn cách quãng có hiệu quả từ trung bình đến lớn (<a href="https://doi.org/10.1111/lang.12479">Kim và Webb, 2022</a>). Các mốc ngày cụ thể là do trang chọn.</p>
 <p><b>Đọc đuổi.</b> Nên bắt đầu để luyện nghe rồi mới luyện nói (<a href="https://journals.sagepub.com/doi/10.1177/0033688218771380">tổng quan về shadowing</a>). Một nghiên cứu 8 tuần với 30 học sinh thấy điểm nghe tăng, nhưng không có nhóm đối chứng (<a href="https://files.eric.ed.gov/fulltext/EJ1479870.pdf">Mu và Wasuntarasophit, 2025</a>).</p>
 <p><b>Đọc to và nghe lại giọng mình.</b> Trong một nghiên cứu với 95 người, tự đọc to giúp nhớ từ tốt nhất, hơn nghe lại bản ghi giọng mình, nghe người khác đọc và đọc thầm (<a href="https://uwaterloo.ca/news/news/study-finds-reading-information-aloud-yourself-improves">Đại học Waterloo, 2017</a>). Vì vậy phần đóng vai cần đọc to, còn bản ghi để nghe lại cho vui và tự nhận ra chỗ chưa rõ.</p>
+<p><b>Diễn nhớ lời.</b> Tự nhớ ra câu từ vài chữ gợi ý giúp nhớ tốt hơn là đọc lại. Trong một nghiên cứu với 88 học sinh khoảng 10 tuổi, nhóm nhớ lại từ gợi ý nhớ được nhiều từ hơn nhóm đọc lại (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4786565">Karpicke và cộng sự, 2016</a>). Nên đọc nhìn chữ cho quen trước.</p>
 <p><b>Ngắn, đều và gắn với việc trong nhà.</b> British Council khuyên học ngắn và thường xuyên, khoảng 15 phút với trẻ nhỏ, vào giờ cố định, qua trò chơi và việc hằng ngày (<a href="https://learnenglishkids.britishcouncil.org/parents/helping-your-child/how-start-teaching-kids-english-home?page=1">gợi ý cho phụ huynh</a>).</p>
 <p class="note">Tiến độ của con đi theo hồ sơ của con nếu đã đăng nhập. Tiến độ của bố chỉ lưu trên máy này.</p></details>`;
  loadV()}
@@ -282,18 +283,20 @@ async function nghe(b){if(au){au.pause();const x=au;au=null;x.fin();return}
  for(let i=0;i<cs.length&&on;i++){if(!cs[i])continue;const [,s,v]=me.d.l[i];$('nl').innerHTML=`<b>${E(s)}</b><br><span class="note">${E(v)}</span>`;
   const u=URL.createObjectURL(cs[i]);on=await new Promise(ok=>{const a=au=new Audio(u);a.fin=()=>ok(false);a.onended=()=>ok(true);a.onerror=()=>ok(true);a.play().catch(()=>ok(false))});URL.revokeObjectURL(u);if(g!==me)return}
  au=null;b.textContent='▶ Nghe lại vở diễn'}
-function vai(id,doi=false){hush();micOff();clips=[];g={k:'vai',d:VAI.find(x=>x.id===id),i:0,doi,vi:g&&g.k==='vai'?g.vi:true,t0:Date.now()};show(true);vaiQ()}
+/* gợi ý khi diễn nhớ lời: giữ chữ đầu và dấu câu, các chữ còn lại thành gạch */
+const goiY=s=>s.replace(/[A-Za-z’']+/g,w=>w[0]+'_'.repeat(w.length-1));
+function vai(id,doi=false,nho=false){hush();micOff();clips=[];g={k:'vai',d:VAI.find(x=>x.id===id),i:0,doi,nho,vi:g&&g.k==='vai'?g.vi:true,t0:Date.now()};show(true);vaiQ()}
 function vaiQ(){const L=g.d.l,who=r=>(r==='B')!==g.doi?'B':'C';
- frame(g.d.t+': '+g.d.vi,g.i,L.length,`${g.i?'':`<div class="row" style="flex-wrap:nowrap;margin-bottom:8px"><img src="hinh/${g.d.pic}.svg" alt="" width="110" height="110" style="flex:none"><p>${g.doi?'Đổi vai rồi nhé! Giờ mỗi người đọc câu của người kia.':'Tới lượt ai, người đó đọc to câu đang hiện. Chưa chắc thì bấm nghe mẫu trước.'}</p></div>`}
-<div class="${g.vi?'':'novi'}" id="vl">${L.slice(0,g.i+1).map(([r,s,v],i)=>{const p=who(r);return `<div class="bb ${p}${i===g.i?' now':''}"><strong>${i===g.i?(p==='B'?'Đến lượt bố':'Đến lượt con'):(p==='B'?'Bố':'Con')}</strong><p>${E(s)}</p><small>${E(v)}</small>${i===g.i?`<div class="row" style="margin-top:6px">${spk(s,'🔊 Nghe mẫu','say',.8)}<button type="button" class="go" data-vn>${g.i<L.length-1?'Đọc xong':'Kết thúc'}</button></div>`:''}</div>`}).join('')}</div>
-<div class="row" style="margin-top:16px"><button type="button" class="ghost" data-tv>${g.vi?'Giấu':'Hiện'} tiếng Việt</button>${canRec&&(mic||!g.i)?`<button type="button" class="ghost" data-mic>${mic?'■ Tắt ghi âm':'🎙 Ghi âm vở diễn'}</button>`:''}</div>
+ frame(g.d.t+': '+g.d.vi,g.i,L.length,`${g.i?'':`<div class="row" style="flex-wrap:nowrap;margin-bottom:8px"><img src="hinh/${g.d.pic}.svg" alt="" width="110" height="110" style="flex:none"><p>${g.nho?'Lần này diễn nhớ lời. Nhìn nghĩa và chữ cái đầu để nhớ ra câu, bí quá thì bấm Xem câu.':g.doi?'Đổi vai rồi nhé! Giờ mỗi người đọc câu của người kia.':'Tới lượt ai, người đó đọc to câu đang hiện. Chưa chắc thì bấm nghe mẫu trước.'}</p></div>`}
+<div class="${g.vi||g.nho?'':'novi'}" id="vl">${L.slice(0,g.i+1).map(([r,s,v],i)=>{const p=who(r);return `<div class="bb ${p}${i===g.i?' now':''}"><strong>${i===g.i?(p==='B'?'Đến lượt bố':'Đến lượt con'):(p==='B'?'Bố':'Con')}</strong><p${g.nho&&i===g.i?' id="nh" aria-label="Câu đang giấu" style="letter-spacing:.06em"':''}>${E(g.nho&&i===g.i?goiY(s):s)}</p><small>${E(v)}</small>${i===g.i?`<div class="row" style="margin-top:6px">${g.nho?'<button type="button" class="say" data-xem>Xem câu</button>':''}${spk(s,'🔊 Nghe mẫu','say',.8)}<button type="button" class="go" data-vn>${g.i<L.length-1?'Đọc xong':'Kết thúc'}</button></div>`:''}</div>`}).join('')}</div>
+<div class="row" style="margin-top:16px">${g.nho?'':`<button type="button" class="ghost" data-tv>${g.vi?'Giấu':'Hiện'} tiếng Việt</button>`}${canRec&&(mic||!g.i)?`<button type="button" class="ghost" data-mic>${mic?'■ Tắt ghi âm':'🎙 Ghi âm vở diễn'}</button>`:''}</div>
 <p class="note" id="mn" role="status">${mic?'● Đang ghi âm. Đọc xong câu nào thì bấm Đọc xong.':canRec&&!g.i?'Bật ghi âm để cuối vở nghe lại giọng hai bố con. Bản ghi không lưu và không gửi đi đâu.':''}</p>`);
  recGo();
  const n=document.querySelector('.now');n.scrollIntoView({block:'center'});n.querySelector('[data-vn]').focus({preventScroll:true})}
 async function vaiN(){if(g.wait)return;const me=g;hush();g.wait=true;await recStop(g.i);if(g!==me)return;g.wait=false;if(++g.i<g.d.l.length)return vaiQ();micOff();const id=g.d.id;
  ['con','bo'].forEach(w=>edit(w,m=>{m.vai[id]=(m.vai[id]||0)+1}));tick('vai',['con','bo']);
  HCC.log({subject:'ta',mode:'dongvai',label:'Mỗi ngày · Đóng vai: '+g.d.vi,right:0,total:0,score:null,secs:secs(),topics:{}});
- end('Hay lắm!',`Thử diễn lại mà không nhìn chữ, hoặc đổi từ: <b>${E(g.d.thay)}</b>.${clips.some(Boolean)?`<span class="card" style="display:block;margin:14px 0 0"><span id="nl" style="display:block;font-size:20px;min-height:62px">Vở diễn đã ghi xong. Nghe thử giọng hai bố con nhé!</span><button type="button" class="big" data-nghe>▶ Nghe lại vở diễn</button></span>`:''}`,`<button type="button" class="big" data-doi="${id}">${g.doi?'Về vai cũ':'Đổi vai'}</button>`)}
+ end('Hay lắm!',`${g.nho?'Hai bố con diễn nhớ lời được rồi! Lần sau thử':'Đọc quen rồi thì thử diễn nhớ lời, hoặc'} đổi từ: <b>${E(g.d.thay)}</b>.${clips.some(Boolean)?`<span class="card" style="display:block;margin:14px 0 0"><span id="nl" style="display:block;font-size:20px;min-height:62px">Vở diễn đã ghi xong. Nghe thử giọng hai bố con nhé!</span><button type="button" class="big" data-nghe>▶ Nghe lại vở diễn</button></span>`:''}`,`<button type="button" class="big" data-doi="${id}">${g.doi?'Về vai cũ':'Đổi vai'}</button><button type="button" class="big" data-nho="${id}">${g.nho?'Diễn nhớ lời lần nữa':'Diễn nhớ lời'}</button>`)}
 
 /* ---------- bấm nút ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
@@ -305,7 +308,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(d.chep)return chep(d.chep);
  if(d.duoi)return duoi(d.duoi);
  if(d.vai)return vai(d.vai);
- if(d.doi)return vai(d.doi,!g.doi);
+ if(d.doi)return vai(d.doi,!g.doi,g.nho);
+ if(d.nho)return vai(d.nho,g.doi,true);
  if(!g)return;
  if('met' in d){g.q[0].met=true;const q=g.q.shift();g.q.push(q);return card()}
  /* từ bố đã biết sẵn: xếp thẳng vào nhóm nhớ lâu, không tính vào số từ mới trong ngày, rồi lấy từ mới khác thay vào */
@@ -322,6 +326,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if('run' in d)return void run(b);
  if('dn' in d)return duoiN();
  if('vn' in d)return void vaiN();
+ if('xem' in d){const p=$('nh');p.textContent=g.d.l[g.i][1];p.style.letterSpacing='';p.removeAttribute('aria-label');b.remove();document.querySelector('.now [data-vn]').focus({preventScroll:true});return}
  if('mic' in d)return void micOn(b);
  if('nghe' in d)return void nghe(b);
  if('tv' in d){g.vi=!g.vi;$('vl').classList.toggle('novi',!g.vi);b.textContent=(g.vi?'Giấu':'Hiện')+' tiếng Việt'}});
