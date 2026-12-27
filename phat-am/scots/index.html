@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Luyện tập bài Scots</title>
-<meta name="claude:search" content="Trang ôn tiếng Anh theo từng bài cho học sinh lớp 2: thẻ từ vựng có hình và giọng đọc, luyện âm ee và i_e, đọc câu, truyện ngắn có câu hỏi và các trò chơi nghe, ghép thẻ, xếp chữ, xếp câu, đi chợ trả tiền. Bài đầu là Pocket Money, tiền tiêu vặt.">
+<meta name="claude:search" content="Trang ôn tiếng Anh theo từng bài cho học sinh lớp 2: thẻ từ vựng có hình và giọng đọc, luyện âm ee và i_e, đọc câu, đặt câu theo mẫu, truyện ngắn có câu hỏi, nghe hội thoại và các trò chơi ghép thẻ, xếp chữ, xếp câu, đi chợ trả tiền. Bài đầu là Pocket Money, tiền tiêu vặt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -60,6 +60,7 @@ main{padding:18px 16px 60px}
 .ln .say{flex:none;min-width:50px}
 .ln p{margin:0;font-size:21px;line-height:1.35;font-weight:600}.ln small{display:block;font-size:15px;font-weight:500;color:var(--mut)}
 .ln .pic{width:104px;height:88px;flex:none}
+.fr{padding:6px 0 14px;border-bottom:1px solid var(--line)}.fr:last-child{border:0}.fr mark{background:none;color:var(--teal);text-decoration:underline;text-underline-offset:4px}.pk{background:#0b7f78;color:#fff}
 .hidevi small.vi{display:none}
 .ghost{background:var(--card);border:2px solid var(--line);padding:4px 16px;font-weight:700}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
@@ -134,6 +135,8 @@ let btnOn=null;
 const say=(t,b,r=rate)=>{t=t.replace(/[“”]/g,'"');if(btnOn)btnOn.classList.remove('on');btnOn=b||null;if(b)b.classList.add('on');const off=()=>b&&b.classList.remove('on');
  if(tts){tts.speak(t,{voice:'airy',rate:Math.max(.7,r),language:'en'}).catch(()=>{}).finally(off);return}
  if(!synth)return off();synth.cancel();const u=new SpeechSynthesisUtterance(t);if(voices[0])u.voice=voices[0];u.lang=voices[0]?voices[0].lang:'en-US';u.rate=r;u.onend=u.onerror=off;synth.speak(u)};
+/* đọc từng câu một, vì Chrome hay ngắt giữa chừng khi đọc đoạn dài */
+const sayAll=a=>{if(tts)return say(a.join(' '));if(!synth)return;synth.cancel();a.forEach(t=>{const u=new SpeechSynthesisUtterance(t.replace(/[“”]/g,'"'));if(voices[0])u.voice=voices[0];u.lang=voices[0]?voices[0].lang:'en-US';u.rate=rate;synth.speak(u)})};
 const hush=()=>{if(tts)tts.stop();if(synth)synth.cancel()};
 const spk=(t,label='🔊',c='say')=>`<button type="button" class="${c}" data-say="${E(t)}" aria-label="Nghe: ${E(t)}">${label}</button>`;
 
@@ -147,29 +150,35 @@ const GAMES=()=>[
  ['dien','Điền từ vào câu','Chọn từ đúng cho chỗ trống'],
  ['cau','Xếp câu','Nghe rồi xếp các từ thành câu'],
  ...(B.shop?[['cho','Đi chợ','Nghe giá tiền rồi trả đúng số đô la']]:[]),
- ['doc','Đọc truyện trả lời','Đọc truyện ngắn rồi trả lời câu hỏi']];
+ ['doc','Đọc truyện trả lời','Đọc truyện ngắn rồi trả lời câu hỏi'],
+ ...(B.make?[['dat','Trả lời đủ câu','Đọc câu hỏi về truyện rồi xếp thành câu trả lời']]:[]),
+ ...(B.hear?[['nghe','Nghe hội thoại','Nghe hai người nói chuyện rồi chọn đáp án']]:[]),
+ ...(B.yn?[['yn','Yes hay No','Nhìn hình, đọc câu, chọn đúng hay sai']]:[])];
 function home(){
  const c=HCC.child();$('who').innerHTML=c?`<span class="chip">${E(c.name)}</span>`:'';
  const weak=B.words.filter(w=>S.weak[B.id+'|'+w.w]>0);
  $('home').innerHTML=`${BAI.length>1?`<div class="row tabs" style="margin-bottom:14px">${BAI.map(b=>`<button type="button" data-bai="${b.id}" class="${b===B?'on':''}">${E(b.t)}</button>`).join('')}</div>`:''}
 <section class="start"><div><h2>${E(B.t)}</h2><p>${E(B.no)}: ${E(B.vi)}. Ôn nhanh 12 câu đủ các phần, khoảng 10 phút.</p><button type="button" data-game="mix">Ôn nhanh</button>${S.best[B.id+'|mix']!=null?`<p>Kỷ lục: ${S.best[B.id+'|mix']}%</p>`:''}</div><svg viewBox="0 0 120 100" aria-hidden="true">${PIC[B.words[0]&&B.words.find(w=>w.pic==='piggy')?'piggy':B.words[0].pic]||''}</svg></section>
-<nav class="jump" aria-label="Các phần của bài">${[["tro-choi","Trò chơi"],["tu-moi","Từ mới"],["luyen-am","Luyện âm"],["doc-cau","Đọc câu"],["truyen","Truyện"],["hoi-dap","Hỏi đáp"]].map(([i,n])=>`<a href="#${i}">${n}</a>`).join("")}</nav>
+<nav class="jump" aria-label="Các phần của bài">${[["tro-choi","Trò chơi"],["tu-moi","Từ mới"],["luyen-am","Luyện âm"],["doc-cau","Đọc câu"],...(B.frames?[["dat-cau","Đặt câu"]]:[]),["truyen","Truyện"],["hoi-dap","Hỏi đáp"]].map(([i,n])=>`<a href="#${i}">${n}</a>`).join("")}</nav>
 <p class="warn" id="novoice" hidden>Máy này chưa có giọng đọc tiếng Anh. Bố mẹ mở trang bằng Chrome hoặc Safari để con nghe được nhé.</p>
 ${weak.length?`<p class="warn">Từ con nên nghe lại: <b>${weak.map(w=>E(w.w)).join(', ')}</b></p>`:''}
 <h2 id="tu-moi">Từ mới</h2><div class="words">${B.words.map(w=>`<div class="wd">${pic(w.pic)}<b>${E(w.w)}</b><span class="note">${E(w.ipa)} · ${E(w.vi)}</span><p class="ex">${E(w.s)}<span>${E(w.sv)}</span></p><div class="row">${spk(w.w,'🔊 Từ')}${spk(w.s,'🔊 Câu')}</div></div>`).join('')}</div>
 <h2 id="luyen-am">Luyện âm</h2><div class="snd">${B.sounds.map(s=>`<div class="card"><h3 class="${s.id}">${E(s.name)} <span class="note">${s.ipa}</span></h3><p>${E(s.how)}</p><div class="sw">${s.w.map(([w,p,v,e])=>`<button type="button" data-say="${w}">${pic(e)}${hl(w,p,s.id)}<small>${E(v)}</small></button>`).join('')}</div></div>`).join('')}</div>
 <div class="row" style="justify-content:space-between;margin-top:28px"><h2 id="doc-cau" style="margin:0">Đọc câu</h2><button type="button" class="ghost" id="tvi">${hideVi?'Hiện':'Giấu'} tiếng Việt</button></div>
 <div id="rd" class="${hideVi?'hidevi':''}"><div class="card" style="margin-top:10px">${B.sents.map(([s,v])=>`<div class="ln">${spk(s)}<p>${E(s)}<small class="vi">${E(v)}</small></p></div>`).join('')}</div>
+${B.frames?`<h2 id="dat-cau">Đặt câu</h2><p class="note">Con chọn từ để thay vào chỗ trống, nghe cả câu rồi đọc lại. Sau đó con tự nghĩ thêm một câu của mình.</p><div class="card">${B.frames.map((f,i)=>`<div class="fr" id="fr${i}">${frame(i,0)}</div>`).join('')}</div>`:''}
 <h2 id="truyen">Truyện ngắn: ${E(B.story.t)}</h2><p class="note">Truyện viết riêng để luyện các từ và âm của bài này, không phải truyện trong sách.</p>
-<div class="card">${storyH()}</div>
+<div class="card"><button type="button" class="big" id="all">🔊 Nghe cả truyện</button>${storyH()}</div>
 <h2 id="hoi-dap">Hỏi đáp cùng bố mẹ</h2><p class="note">Bố mẹ hỏi, con trả lời to và rõ, sau đó đổi vai.</p><div class="card">${B.talk.map(([q,a,v])=>`<div class="ln">${spk(q+' '+a)}<p>${E(q)}<br><span style="color:var(--teal)">${E(a)}</span><small class="vi">${E(v)}</small></p></div>`).join('')}</div></div>
 <h2 id="tro-choi">Trò chơi</h2><div class="games">${GAMES().map(([k,n,d])=>{const b=S.best[B.id+'|'+k];return `<button type="button" class="gm" data-game="${k}"><b>${n}</b><span>${d}</span><em>${b!=null?(k==='nho'?'Đã chơi, ít nhất '+b+' lượt lật':'Kỷ lục: '+b+'%'):'Chưa chơi'}</em></button>`}).join('')}</div>
 <h2>Tốc độ đọc</h2><div class="row"><select id="rate" aria-label="Tốc độ đọc">${[[.6,'Chậm'],[.8,'Vừa'],[1,'Bình thường']].map(([v,n])=>`<option value="${v}"${v===rate?' selected':''}>${n}</option>`).join('')}</select></div>`;
  loadV()}
+const frame=(i,j)=>{const f=B.frames[i],[w,v]=f.o[j],s=f.t.replace('___',w);
+ return `<div class="ln">${spk(s)}<p>${E(f.t).replace('___',`<mark>${E(w)}</mark>`)}<small class="vi">${E(f.vi.replace('___',v))}</small></p></div><div class="row">${f.o.map(([x],n)=>`<button type="button" class="say${n===j?' pk':''}" data-fr="${i},${n}">${E(x)}</button>`).join('')}</div>`};
 const storyH=()=>B.story.lines.map(([s,v,p])=>`<div class="ln">${pic(p)}<p>${E(s)}<small class="vi">${E(v)}</small></p>${spk(s)}</div>`).join('');
 
 /* ---------- tạo câu hỏi ---------- */
-const TP={hinh:'e_nghe',chu:'e_tu',am:'e_am',dien:'e_tu',cau:'e_cau',cho:'e_nghe',doc:'e_doc'};
+const TP={hinh:'e_nghe',chu:'e_tu',am:'e_am',dien:'e_tu',cau:'e_cau',cho:'e_nghe',doc:'e_doc',dat:'e_cau',nghe:'e_nghe',yn:'e_doc'};
 const NUM='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
 const byWeak=a=>mix(a).sort((x,y)=>(S.weak[B.id+'|'+y.w]||0)-(S.weak[B.id+'|'+x.w]||0));
 const MK={
@@ -180,8 +189,11 @@ const MK={
  dien:n=>mix(B.fill).slice(0,n).map(([s,a,o,v])=>({k:'dien',w:a,say:s.replace('___',a),ask:s.replace('___','_____'),vi:v,mute:1,ops:mix([a,...o]).map(x=>({v:x,h:E(x)})),a,ex:s.replace('___',a)})),
  cau:n=>mix(B.sents).slice(0,n).map(([s,v])=>({k:'cau',say:s,auto:1,ask:'Xếp các từ thành câu',vi:v,tiles:mix(s.split(' ')),sep:' ',a:s,ex:s})),
  cho:n=>mix(B.shop).slice(0,n).map(([w,p])=>{const c=2+Math.floor(Math.random()*19);return{k:'cho',say:`The ${w} is ${NUM[c]} dollars.`,auto:1,pic:p,ask:'Nghe giá rồi trả đúng số tiền',pay:c,a:c,ex:`The ${w} is ${NUM[c]} dollars. ($${c})`}}),
- doc:n=>B.story.qs.slice(0,n).map(([q,a,o,v])=>({k:'doc',say:q,ask:q,vi:v,ops:mix([a,...o]).map(x=>({v:x,h:E(x)})),a,ex:a,story:1}))};
-const LEN={hinh:10,chu:8,am:10,dien:10,cau:8,cho:8,doc:7};
+ doc:n=>B.story.qs.slice(0,n).map(([q,a,o,v])=>({k:'doc',say:q,ask:q,vi:v,ops:mix([a,...o]).map(x=>({v:x,h:E(x)})),a,ex:a,end:a,story:1})),
+ dat:n=>mix(B.make).slice(0,n).map(([q,a,v])=>({k:'dat',say:q,auto:1,ask:q,vi:v,tiles:mix(a.split(' ')),sep:' ',a,ex:a,end:a})),
+ nghe:n=>mix(B.hear).slice(0,n).map(([t,q,a,o,v])=>({k:'nghe',say:t,auto:1,ask:q,ops:mix([a,...o]).map(x=>x[0]==='@'?{v:x,h:pic(x.slice(1)),l:x.slice(1)}:{v:x,h:E(x)}),a,ex:t+' ('+v+')',end:t})),
+ yn:n=>mix(B.yn).slice(0,n).map(([t,p,y,v])=>({k:'yn',say:t,mute:1,pic:p,ask:t,ops:['Yes','No'].map(x=>({v:x,h:x})),a:y?'Yes':'No',ex:(y?'Yes. ':'No. ')+v}))};
+const LEN={hinh:10,chu:8,am:10,dien:10,cau:8,cho:8,doc:7,dat:8,nghe:7,yn:10};
 
 /* ---------- chơi ---------- */
 let g=null;
@@ -191,7 +203,7 @@ function start(k){hush();
  const name=k==='mix'?'Ôn nhanh: '+B.t:GAMES().find(x=>x[0]===k)[1];
  g={k,name,i:0,ok:0,tp:{},t0:Date.now()};show(true);
  if(k==='nho')return memory();
- g.qs=k==='mix'?[...MK.hinh(3),...MK.am(2),...MK.chu(2),...MK.dien(2),...MK.cau(2),...(B.shop?MK.cho(1):MK.dien(1))]:MK[k](LEN[k]);
+ g.qs=k==='mix'?(B.make&&B.hear&&B.yn?[...MK.hinh(2),...MK.am(1),...MK.chu(1),...MK.dien(2),...MK.cau(1),...MK.nghe(2),...MK.yn(1),...MK.dat(2)]:[...MK.hinh(3),...MK.am(2),...MK.chu(2),...MK.dien(2),...MK.cau(2),...(B.shop?MK.cho(1):MK.dien(1))]):MK[k](LEN[k]);
  ask()}
 function ask(){const q=g.q=g.qs[g.i];g.done=false;g.sel=[];
  $('play').innerHTML=`<div class="qz">${head()}<div class="pb"><i style="width:${g.i/g.qs.length*100}%"></i></div>
@@ -209,7 +221,7 @@ function answer(v){if(g.done)return;g.done=true;const q=g.q,ok=v===q.a,tp=TP[q.k
  if(q.w&&B.words.some(w=>w.w===q.w)){const k=B.id+'|'+q.w;S.weak[k]=ok?Math.max(0,(S.weak[k]||0)-1):2}
  if(q.ops)document.querySelectorAll('.ops button').forEach(b=>{b.disabled=true;if(b.dataset.v===q.a)b.classList.add('r');else if(b.dataset.v===v)b.classList.add('x')});else tiles();
  $('fb').innerHTML=`<p class="${ok?'g':'b'}">${ok?rnd(['Đúng rồi!','Giỏi lắm!','Chính xác!']):'Chưa đúng. Đáp án:'} ${E(q.ex)}</p><div class="row"><button type="button" class="go" id="next">${g.i<g.qs.length-1?'Câu tiếp':'Xem kết quả'}</button>${q.both?spk(q.both,'🔊 Nghe cả hai'):''}</div>`;
- document.querySelector('.top .chip').textContent='Đúng '+g.ok;save();if(!q.both)say(q.mute||!ok?(q.k==='doc'?q.a:q.say):q.k==='doc'?q.a:'Good job!');$('next').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'})}
+ document.querySelector('.top .chip').textContent='Đúng '+g.ok;save();if(!q.both)say(q.end||(q.mute||!ok?q.say:'Good job!'));$('next').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'})}
 function finish(){const n=g.qs.length,p=Math.round(g.ok/n*100),k=B.id+'|'+g.k,rec=S.best[k]==null||p>S.best[k];if(rec)S.best[k]=p;save();
  HCC.log({subject:'ta',mode:g.k,label:B.t+' · '+g.name,right:g.ok,total:n,score:null,secs:Math.round((Date.now()-g.t0)/1000),topics:g.tp});
  end(`${g.ok}/${n}`,`${rec?'Kỷ lục mới! ':''}${p>=90?'Con làm rất tốt!':p>=60?'Con làm khá lắm, thử thêm một lượt nhé.':'Con nghe lại phần từ mới rồi thử lần nữa nhé.'}`)}
@@ -228,6 +240,8 @@ function flip(i){const c=g.cards[i],b=n=>document.querySelector(`[data-m="${n}"]
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.say)return say(d.say,b);
  if(d.slow)return say(d.slow,b,.5);
+ if(d.fr){const [i,j]=d.fr.split(',').map(Number);$('fr'+i).innerHTML=frame(i,j);const n=$('fr'+i).querySelector('.pk');n.focus({preventScroll:true});return say(B.frames[i].t.replace('___',B.frames[i].o[j][0]),$('fr'+i).querySelector('.say'))}
+ if(b.id==='all')return sayAll(B.story.lines.map(x=>x[0]));
  if(d.game)return start(d.game);
  if(d.bai){B=BY[d.bai];HCC.LS.set('ta2-bai',B.id);return home()}
  if(b.id==='tvi'){hideVi=!hideVi;$('rd').classList.toggle('hidevi',hideVi);b.textContent=(hideVi?'Hiện':'Giấu')+' tiếng Việt';return}
