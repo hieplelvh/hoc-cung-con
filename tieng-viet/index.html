@@ -205,6 +205,11 @@ details.box2{background:var(--card);border:2px solid var(--line);border-radius:1
 .ops.col button.ok{border-color:var(--good);background:light-dark(#dcf7e6,#1d4a39)}.ops.col button.no{border-color:var(--coral);background:light-dark(#ffe3df,#4a2622)}
 .mtn{display:block;width:100%;max-width:420px;height:auto;margin:0 auto 8px}
 @media(max-width:420px){.baskets b{font-size:15px}.ops.col button{font-size:17px}}
+/* 29/12: Đề thi Viết thử */
+.dvt{display:grid;gap:12px;margin-top:10px}
+.dvt>div{background:var(--soft);border-radius:16px;padding:12px 14px}
+.dvt p{margin:6px 0 10px}
+#dvtList .st span{display:block}
 </style>
 <script src="../common/tet.js"></script>
 </head>
@@ -235,6 +240,9 @@ details.box2{background:var(--card);border:2px solid var(--line);border-radius:1
 <h2>Luyện từ và câu</h2>
 <div class="grid" id="stations"></div>
 <h2>Phần Viết (thi Thứ Tư 30/12)</h2>
+<h3>Đề thi Viết thử</h3>
+<p class="note">Mỗi đề gồm đủ 3 phần như bài thi Viết: nghe – viết, bài tập chính tả, viết đoạn văn 4–5 câu.</p>
+<div class="grid" id="dvtList"></div>
 <h3>Nghe – viết</h3>
 <p class="note">Các bài nghe – viết trong sách. Máy đọc từng cụm (hoặc bố mẹ đọc), con viết ra giấy rồi soát lỗi.</p>
 <div class="grid" id="nvList"></div>
@@ -1617,6 +1625,23 @@ LOI.push(['Bà kể chuyện cổ tích cho em nghe.','kể','cể'],['Em ngồi
 HOA.push('^tết này, cả nhà em về quê ở ^nam ^định.','^chú chó nhà em tên là ^vàng.','^bạn ^mai và bạn ^hà ngồi cùng bàn.','^em yêu thủ đô ^hà ^nội.','^cô giáo ^lan dạy em môn ^toán.','^thỏ và ^sóc là đôi bạn thân.');
 TAGS.push('Bố:sv nấu:hd canh_cua:sv rất:x ngon:dd.','Chú_chó:sv sủa:hd ngoài:x cổng:sv.','Hoa_mai:sv nở:hd vàng_rực:dd trong:x vườn:sv.','Em:sv gấp:hd quần_áo:sv gọn_gàng:dd.','Cô_giáo:sv có:x giọng_nói:sv ấm_áp:dd.','Bạn_Lan:sv đọc:hd truyện:sv cho:x em:sv nghe:hd.','Mầm_đậu:sv trắng:dd và:x nhỏ_xíu:dd.','Các_bạn:sv chơi:hd kéo_co:sv vui_vẻ:dd.');
 DDM.push(['quả cam','tròn và vàng óng'],['bộ lông chú mèo','mượt như nhung'],['giọng nói của cô','nhẹ nhàng, ấm áp'],['chợ hoa ngày Tết','đông vui, nhộn nhịp']);
+
+/* ===== BỔ SUNG 29/12: Đề thi Viết thử (nghe – viết, bài tập chính tả, viết đoạn văn) ===== */
+const NV_ADD=[["Tôi là học sinh lớp 2", "Bài 1", "Chúng tôi tranh nhau kể về chuyện ngày hè. Ngay cạnh chúng tôi, mấy em lớp 1 đang rụt rè níu chặt tay bố mẹ, thật giống tôi năm ngoái. Trước các em, tôi cảm thấy mình lớn bổng lên. Tôi đã là học sinh lớp 2 rồi cơ mà."], ["Em có xinh không?", "Bài 5", "Voi em ngắm mình trong gương và thấy xấu thật. Sau khi bỏ sừng và râu đi, voi em thấy mình xinh đẹp hẳn lên. Giờ đây, voi em hiểu rằng mình chỉ xinh đẹp khi đúng là voi."], ["Cầu thủ dự bị", "Bài 8", "Gấu con hơi buồn nhưng cũng đồng ý. Trong khi chờ được vào sân, gấu đi nhặt bóng cho các bạn. Gấu cố gắng chạy thật nhanh để các bạn không phải chờ lâu."], ["Tớ nhớ cậu", "Bài 18", "Một buổi sáng, sóc lấy một tờ giấy và viết thư cho kiến. Sóc nắn nót ghi: “Tớ nhớ cậu.”. Một cơn gió đi ngang qua mang theo lá thư. Chiều hôm đó, kiến đi dạo trong rừng. Một lá thư nhè nhẹ bay xuống. Kiến reo lên: “A, thư của sóc!”."], ["Chữ A và những người bạn", "Bài 19", "Tôi đứng đầu bảng chữ cái tiếng Việt. Trong bảng chữ cái của nhiều nước, tôi cũng được người ta trân trọng xếp ở đầu hàng. Hằng năm, cứ đến ngày khai trường, rất nhiều trẻ em làm quen với tôi trước tiên."], ["Tớ là lê-gô", "Bài 22", "Từ những mảnh ghép nhỏ bé, chúng tớ kết hợp với nhau để tạo ra cả một thế giới kì diệu. Các bạn có thể lắp ráp nhà cửa, xe cộ, người máy,... theo ý thích. Sau đó, các bạn tháo rời ra để ghép thành những vật khác."]];
+const NV0=NV.length;NV_ADD.forEach(x=>{if(NV.some(y=>y[0]==x[0]))x[0]+=" (đoạn khác)";NV.push(x)});
+
+const DVT=[[0,'ddht'],[1,'tadochoi'],[2,'nguoithan'],[3,'viectot'],[4,'cungnguoithan'],[5,'rachoi']].map(([n,v])=>({nv:NV0+n,vd:VD.findIndex(x=>x[0]==v)}));
+function renderDVT(){const el=$('dvtList');if(!el)return;el.innerHTML=DVT.map((d,k)=>`<button class="st sm" data-dvt="${k}"><b>Đề Viết thử ${k+1}</b><span>Nghe – viết: ${esc(NV[d.nv][0])}</span><span>Đoạn văn: ${esc(VD[d.vd][1])}</span></button>`).join('')}
+function openDVT(k){stopTimer();stopGame();G=null;const d=DVT[k];const n=NV[d.nv],v=VD[d.vd];$('home').hidden=true;$('play').hidden=false;
+ $('play').innerHTML=`<div class="top"><button class="ghost" id="bHome">‹ Trang chính</button><span class="t">Đề Viết thử ${k+1}</span></div>
+ <div class="q"><p class="note">Làm như ngày thi thật (khoảng 40 phút): bố mẹ đọc cho con viết bài chính tả vào giấy ô li, con làm bài tập chính tả, rồi viết đoạn văn vào vở. Làm xong mỗi phần, con bấm “‹ Trang chính” rồi mở lại đề này để làm phần tiếp.</p>
+ <div class="dvt"><div><b>Phần 1. Nghe – viết (khoảng 15–20 phút)</b><p>Bài: <i>${esc(n[0])}</i> (${esc(n[1])}, ${countWords(n[2])} chữ). Bố mẹ đọc từng cụm từ, con viết vào giấy, rồi soát lỗi.</p><button class="go" data-nv="${d.nv}">Bắt đầu nghe – viết</button></div>
+ <div><b>Phần 2. Bài tập chính tả (khoảng 5 phút)</b><p>5 câu: c/k, g/gh, ng/ngh, ch/tr, s/x…, tìm chữ viết sai, viết hoa tên riêng.</p><button class="go" data-dvct="${k}">Làm bài tập chính tả</button></div>
+ <div><b>Phần 3. Viết đoạn văn 4–5 câu (khoảng 20 phút)</b><p>Đề: <i>${esc(v[1])}</i>. Con trả lời các câu hỏi gợi ý, mỗi câu hỏi một câu, rồi ghép thành đoạn. Có bài mẫu để tham khảo sau khi viết.</p><button class="go" data-vd="${d.vd}">Viết đoạn văn</button></div></div>
+ <h2>Nhớ khi thi Viết</h2><ul class="tips"><li>Viết tên bài chính tả vào giữa dòng. Đầu đoạn lùi vào một ô, chữ đầu câu viết hoa.</li><li>Nghe kĩ từng cụm từ rồi mới viết. Viết xong, đọc lại cả bài để soát lỗi.</li><li>Đoạn văn: câu đầu giới thiệu, các câu giữa kể hoặc tả, câu cuối nói tình cảm của em.</li><li>Cuối mỗi câu có dấu chấm. Tên riêng phải viết hoa.</li></ul></div>`;window.scrollTo(0,0)}
+function dvtCT(k){const qs=[...round('ct').slice(0,3),G_.tapLoi(),G_.tapHoa()].map(q=>({...q,tp:q.tp||'ct'}));start('prac',`Đề Viết thử ${k+1}: Bài tập chính tả`,qs)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.dvt!=null)openDVT(+b.dataset.dvt);else if(b.dataset.dvct!=null)dvtCT(+b.dataset.dvct)});
+{const _h=home;home=function(){_h.apply(this,arguments);renderDVT()}}
 
 home();
 H&&H.sync('tv',KEY,s=>{Object.assign(S,s);if(!$('home').hidden)home()});
