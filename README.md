@@ -16,7 +16,7 @@ Chỉ cần mở trang bằng trình duyệt, không cần cài đặt.
 
 Trang tiếng Anh ở `phat-am/`, mục luyện tập bài Scots ở `phat-am/scots/` (không có thẻ ở trang chủ). Thêm bài mới bằng cách thêm một khối vào đầu mảng trong `phat-am/scots/bai-hoc.js`, trang tự tạo thẻ từ, trò chơi và bài ôn.
 
-Trang `phat-am/moi-ngay/` là phần học khoảng 10 phút mỗi ngày của hai bố con: ôn từ theo lịch giãn cách, nghe chép, đọc đuổi, đóng vai và câu nói trong nhà. Từ của con lấy từ `scots/bai-hoc.js`; từ của bố lấy từ `moi-ngay/noi-dung.js` và `tu-vung.js`; đoạn nghe, hội thoại cũng ở `moi-ngay/noi-dung.js`.
+Trang `phat-am/moi-ngay/` là phần học khoảng 10 phút mỗi ngày của hai bố con: ôn từ theo lịch giãn cách, nghe chép, đọc đuổi, đóng vai, nhìn hình nói từ và câu nói trong nhà. Từ của con lấy từ `scots/bai-hoc.js`; từ của bố lấy từ `moi-ngay/noi-dung.js` và `tu-vung.js`; đoạn nghe, hội thoại cũng ở `moi-ngay/noi-dung.js`.
 
 ## Tài khoản phụ huynh và báo cáo
 
