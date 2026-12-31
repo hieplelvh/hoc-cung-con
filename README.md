@@ -1,16 +1,25 @@
-# Học cùng Con – Ôn thi học kì 1 lớp 2
+# Học cùng Con – Luyện tập lớp 2
 
 Trang chủ (`index.html`) để chọn môn. Mỗi môn nằm trong một thư mục riêng: `toan/`, `tieng-viet/`, `am-nhac/`.
 
 ## Toán
 
-Trò chơi ôn thi cuối học kì 1 môn Toán lớp 2 (sách Kết nối tri thức với cuộc sống), năm học 2026–2027.
+Trang luyện Toán lớp 2 (sách Kết nối tri thức với cuộc sống), năm học 2026–2027.
+
+- Luyện hôm nay: 10 câu trộn phần con còn yếu; bài học kì 2 chỉ được trộn vào khi con đã mở trạm đó
+- Bài mới học kì 2 (tuần 19–23): 6 trạm phép nhân, phép chia, bảng 2 và 5, lời văn, khối trụ và khối cầu; 10 phiếu theo tuần (hàm `phieu`)
+
+Phần ôn học kì 1:
 
 - 8 trạm luyện tập: số và tia số, bảng cộng trừ qua 10, cộng trừ có nhớ trong phạm vi 100, tên gọi trong phép tính, toán có lời văn, ki-lô-gam và lít, hình phẳng, đồng hồ và lịch
 - Thi thử 40 phút, 4 đề ôn tập của cô và 12 đề luyện cùng khung
 - 5 trò chơi: bắn bóng bay, lật thẻ ghép đôi, đua xe tính nhẩm, ếch nhảy tia số, vặn kim đồng hồ
 
 Chỉ cần mở trang bằng trình duyệt, không cần cài đặt.
+
+## Tiếng Việt
+
+Bài mới học kì 2 (tuần 19–22): 8 phiếu theo tuần, 6 trạm, 4 bài nghe – viết, 4 đề viết đoạn; bài đọc tự soạn theo chủ điểm. Phần học kì 1 nằm ở "Ôn lại học kì 1".
 
 ## Tiếng Anh
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Học cùng Con – Ôn thi lớp 2</title>
-<meta name="claude:search" content="Trang chủ ôn thi cuối học kì 1 lớp 2: chọn môn Toán, Tiếng Việt hoặc Âm nhạc để vào trò chơi ôn tập. Thẻ môn học lớn màu vàng, xanh, đỏ, có lịch thi.">
+<title>Học cùng Con – Luyện tập lớp 2</title>
+<meta name="claude:search" content="Trang chủ luyện tập lớp 2: chọn môn Toán, Tiếng Việt hoặc Âm nhạc để luyện bài mới học kì 2 và ôn lại học kì 1.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff8e1,#121a3a);--band:light-dark(#ffcf33,#1d2a5c);--ink:light-dark(#1b2250,#f3f1e6);--card:light-dark(#fff,#1b2550);--line:light-dark(#e6dcc0,#33406f);--mut:light-dark(#5b6283,#b3b8d4)}
@@ -48,16 +48,11 @@ details summary{cursor:pointer;font-weight:700;margin-top:12px}
 <script src="common/tet.js"></script>
 </head>
 <body>
-<header><div class="w"><h1>Học cùng Con</h1><div>Ôn thi cuối học kì 1 lớp 2 · năm học 2026–2027 · sách Kết nối tri thức</div></div></header>
+<header><div class="w"><h1>Học cùng Con</h1><div>Luyện tập mỗi ngày lớp 2 · năm học 2026–2027 · sách Kết nối tri thức</div></div></header>
 <main class="w">
 <section class="acc" id="acc" hidden></section>
 <div class="grid" id="subs"></div>
 <section id="rep" hidden><h2 id="repT">Kết quả 7 ngày qua</h2><div class="acc" id="repB"></div></section>
-<h2>Lịch thi</h2>
-<table><tr><th>Ngày</th><th>Thời gian</th><th>Môn</th></tr>
-<tr><td>Thứ Ba 29/12/2026</td><td>Tiết 1, 2</td><td>Tiếng Việt (Đọc)</td></tr>
-<tr><td>Thứ Tư 30/12/2026</td><td>Tiết 1, 2</td><td>Tiếng Việt (Viết)</td></tr>
-<tr><td>Thứ Tư 30/12/2026</td><td>Tiết 5</td><td>Toán</td></tr></table>
 <p class="note" id="note">Chưa đăng nhập thì điểm, sao và kỷ lục chỉ được lưu trên máy này.</p>
 </main>
 <script src="common/config.js"></script>
@@ -69,8 +64,8 @@ toan:'<svg width="72" height="72" viewBox="0 0 72 72"><rect x="6" y="6" width="6
 an:'<svg width="72" height="72" viewBox="0 0 72 72"><rect x="6" y="6" width="60" height="60" rx="16" fill="#fff"/><path d="M30 48V22l20-5v26" fill="none" stroke="#7b4ddb" stroke-width="5" stroke-linejoin="round"/><circle cx="25" cy="49" r="7" fill="#7b4ddb"/><circle cx="45" cy="44" r="7" fill="#7b4ddb"/></svg>',
 tv:'<svg width="72" height="72" viewBox="0 0 72 72"><rect x="6" y="6" width="60" height="60" rx="16" fill="#fff"/><path d="M18 52l12-32 12 32M22 42h16" stroke="#ff5a4e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 30h10M46 40h10M46 50h10" stroke="#1b2250" stroke-width="4" stroke-linecap="round"/></svg>'};
 const SUBS=[
-{id:'toan',name:'Toán',href:'toan/',cls:'t',d:'8 trạm luyện, thi thử 40 phút, 7 đề của cô, 24 đề luyện và 8 trò chơi'},
-{id:'tv',name:'Tiếng Việt',href:'tieng-viet/',cls:'v',d:'Đọc hiểu, luyện từ và câu, chính tả'},
+{id:'toan',name:'Toán',href:'toan/',cls:'t',d:'Luyện hôm nay 10 câu, phép nhân, phép chia, hình khối, 11 trò chơi, ôn lại học kì 1'},
+{id:'tv',name:'Tiếng Việt',href:'tieng-viet/',cls:'v',d:'Luyện hôm nay 10 câu, phiếu tuần 19–22, chính tả, viết đoạn văn, ôn lại học kì 1'},
 {id:'an',name:'Âm nhạc',href:'am-nhac/',cls:'m',d:'Hát theo 2 bài hát, gõ đệm, bài đọc nhạc số 2'}];
 const TOPIC={ta:{e_nghe:'Nghe hiểu',e_tu:'Từ vựng',e_am:'Phát âm: phân biệt âm',e_cau:'Xếp câu',e_doc:'Đọc truyện'},an:{loi1:'Lời ca: Học sinh lớp Hai chăm ngoan',loi2:'Lời ca: Chú chim nhỏ dễ thương',hieu:'Hiểu bài hát',tt:'Tiết tấu bài đọc nhạc số 2',nghe:'Nghe nhạc đoán bài',cao:'Cao độ Đô – La',tay:'Ký hiệu bàn tay',thi:'Kiểm tra thử',xep:'Xếp câu hát',go:'Gõ đệm'},tv:{doc:'Đọc hiểu',sgk:'Bài đọc SGK',tu:'Từ chỉ sự vật, hoạt động, đặc điểm',cau:'Kiểu câu',von:'Vốn từ',dau:'Dấu câu',phay:'Dấu phẩy',ct:'Chính tả',dien:'Điền từ vào đoạn văn',nv:'Nghe – viết',on:'Ôn câu sai',hoa:'Viết hoa và sửa lỗi sai',mix:'Thử thách nhiều dạng'},toan:{so:'Số và tia số',bang:'Bảng cộng, trừ qua 10',tinh:'Cộng trừ có nhớ',tp:'Tên gọi trong phép tính',lv:'Toán có lời văn',dl:'Ki-lô-gam và lít',hinh:'Hình phẳng',gio:'Đồng hồ và lịch',khac:'Câu khác'}};
 const $=i=>document.getElementById(i),E=HCC.esc;
