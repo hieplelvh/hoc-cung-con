@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ôn thi Tiếng Việt 2 học kì 1</title>
-<meta name="claude:search" content="Trò chơi ôn thi cuối học kì 1 môn Tiếng Việt lớp 2 sách Kết nối tri thức: đề ôn của cô, đề trong sách, câu hỏi 30 bài đọc tuần 1–16, từ chỉ sự vật hoạt động đặc điểm, ba kiểu câu, dấu câu, dấu phẩy, chính tả, điền từ, nghe – viết, viết đoạn văn có bài mẫu và các trò chơi.">
+<title>Luyện Tiếng Việt lớp 2</title>
+<meta name="claude:search" content="Trang luyện Tiếng Việt lớp 2 sách Kết nối tri thức: luyện hôm nay, phiếu tuần 19–22, từ ngữ bốn mùa, ngày Tết, cây cối, chính tả học kì 2; kho ôn học kì 1: đề ôn của cô, đề trong sách, câu hỏi 30 bài đọc tuần 1–16, từ chỉ sự vật hoạt động đặc điểm, ba kiểu câu, dấu câu, dấu phẩy, chính tả, điền từ, nghe – viết, viết đoạn văn có bài mẫu và các trò chơi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -210,36 +210,50 @@ details.box2{background:var(--card);border:2px solid var(--line);border-radius:1
 .dvt>div{background:var(--soft);border-radius:16px;padding:12px 14px}
 .dvt p{margin:6px 0 10px}
 #dvtList .st span{display:block}
+.kho{margin-top:14px}.kho>summary{cursor:pointer;font-weight:700;font-size:19px;min-height:32px}
 </style>
 <script src="../common/tet.js"></script>
 </head>
 <body>
 <header><div class="hw">
-<div><a class="back" href="../">‹ Các môn khác</a><h1>Ôn thi Tiếng Việt 2 – Học kì 1</h1><div class="note" style="color:inherit">Sách Kết nối tri thức · đọc hiểu bài tuần 1–16, từ và câu, dấu câu, chính tả, nghe – viết, viết đoạn văn</div></div>
+<div><a class="back" href="../">‹ Các môn khác</a><h1>Luyện Tiếng Việt lớp 2</h1><div class="note" style="color:inherit">Sách Kết nối tri thức · bài mới học kì 2: bốn mùa, ngày Tết, cây cối, thiên nhiên · ôn lại học kì 1</div></div>
 <div class="row"><span id="who"></span><span class="chip" id="cd"></span><span class="chip" id="tot"></span></div>
 </div></header>
 <main>
 <section id="home">
 <div class="hero">
-<button class="big b1" id="bExam"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="5" width="40" height="48" rx="6" fill="#fff"/><path d="M16 18h24M16 27h24M16 36h14" stroke="#ff5a4e" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="41" r="11" fill="#ffcf33"/><path d="M41 35v6l4 3" stroke="#1b2250" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>Thi thử phần Đọc hiểu<small>Chọn ngẫu nhiên một đề, làm trong 35 phút, chấm điểm 10 và xem lời giải</small></span></button>
+<button class="big b1" id="bDay"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="13" fill="#ffcf33"/><path d="M28 4v7M28 45v7M4 28h7M45 28h7M11 11l5 5M40 40l5 5M45 11l-5 5M16 40l-5 5" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><span>Luyện hôm nay: 10 câu<small id="dayN"></small></span></button>
 <button class="big b2" id="bWrong"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="#fff"/><path d="M18 29l7 7 14-16" stroke="#2350d8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ôn lại câu sai<small id="wn"></small></span></button>
 </div>
-<h2>Ghi nhớ trước khi luyện</h2>
-<p class="note">Lý thuyết ngắn gọn của từng phần, có ví dụ tô màu và mẹo nhớ. Con đọc xong làm “Kiểm tra nhanh 3 câu” rồi vào luyện.</p>
-<div class="grid gng" id="gnList"></div>
-<h2>Đề ôn tập của cô</h2>
-<p class="note">Ba đề “Ôn tập cuối học kì I” phần Đọc cô phát, làm ngay trên máy. Câu viết câu trả lời thì bố mẹ chấm giúp con.</p>
-<div class="row" id="desCo"></div>
-<h2>Đề trong sách và đề luyện thêm</h2>
-<p class="note">Đề tham khảo cuối kì và đề ôn giữa kì trong SGK, cùng 6 đề luyện cùng khung với đề của cô.</p>
-<div class="row" id="desSgk"></div><div class="row" id="desMy" style="margin-top:10px"></div>
-<h2>Phần Đọc · Bài đọc trong sách (tuần 1–16)</h2>
+<h2>Bài mới học kì 2</h2>
+<p class="note">Theo chủ điểm “Vẻ đẹp quanh em”, tuần 19 đến 22 trong SGK Tiếng Việt 2 tập 2. Bài đọc ở đây là bài viết riêng theo chủ điểm, không phải bài trong sách.</p>
+<h3>Phiếu bài tập theo tuần</h3>
+<p class="note">Mỗi phiếu có một bài đọc và 9 câu: đọc hiểu, từ và câu, dấu câu, chính tả, viết câu.</p>
+<div class="row" id="phieu"></div>
+<h3>Trạm luyện từ và câu, chính tả</h3>
+<div class="grid" id="st2"></div>
+<h3>Ghi nhớ bài mới</h3>
+<div class="grid gng" id="gn2"></div>
+<h3>Nghe – viết</h3>
+<p class="note">Máy đọc từng cụm (hoặc bố mẹ đọc), con viết ra giấy rồi soát lỗi.</p>
+<div class="grid" id="nv2"></div>
+<h3>Viết đoạn văn</h3>
+<p class="note">Bốn đề theo đúng nội dung viết của tuần 19–22, có câu hỏi gợi ý và bài mẫu.</p>
+<div class="grid" id="vd2"></div>
+<h2>Vừa học vừa chơi</h2>
+<div class="grid" id="games"></div>
+<h2>Ôn lại học kì 1</h2>
+<h3>Luyện từ và câu, chính tả, đọc hiểu</h3>
+<div class="grid" id="stations"></div>
+<details class="box2 kho"><summary>Ghi nhớ học kì 1</summary>
+<div class="grid gng" id="gnList" style="margin-top:12px"></div></details>
+<details class="box2 kho"><summary>Bài đọc trong sách tập 1 (30 bài)</summary>
+
 <p class="note">Mỗi lượt con đọc 2–3 bài trong chủ điểm (có in sẵn cả bài) rồi trả lời câu hỏi. 30 bài từ “Tôi là học sinh lớp 2” đến “Thương ông”.</p>
 <div class="grid" id="sgk"></div>
-<details class="box2" open><summary>Từng bài đọc trong sách: <span id="readN"></span></summary><p class="note">Bấm “Đọc &amp; trả lời” để mở cả bài đọc rồi làm câu hỏi của bài đó. Mỗi ngày con đọc to 3–4 bài cho bố mẹ nghe (khoảng 60 tiếng/phút, ngắt nghỉ đúng dấu câu), đọc xong bài nào thì tích ô của bài đó. Khi thi, cô gọi đọc một đoạn và hỏi một câu về nội dung.</p><div class="readl" id="readList"></div></details>
-<h2>Luyện từ và câu</h2>
-<div class="grid" id="stations"></div>
-<h2>Phần Viết (thi Thứ Tư 30/12)</h2>
+<details class="box2" open><summary>Từng bài đọc trong sách: <span id="readN"></span></summary><p class="note">Bấm “Đọc &amp; trả lời” để mở cả bài đọc rồi làm câu hỏi của bài đó. Mỗi ngày con đọc to 3–4 bài cho bố mẹ nghe (khoảng 60 tiếng/phút, ngắt nghỉ đúng dấu câu), đọc xong bài nào thì tích ô của bài đó.</p><div class="readl" id="readList"></div></details>
+</details>
+<details class="box2 kho"><summary>Nghe – viết và viết đoạn văn học kì 1</summary>
 <h3>Đề thi Viết thử</h3>
 <p class="note">Mỗi đề gồm đủ 3 phần như bài thi Viết: nghe – viết, bài tập chính tả, viết đoạn văn 4–5 câu.</p>
 <div class="grid" id="dvtList"></div>
@@ -249,8 +263,17 @@ details.box2{background:var(--card);border:2px solid var(--line);border-radius:1
 <h3>Viết đoạn văn</h3>
 <p class="note">Các đề viết đoạn văn đã học tuần 1–16, có câu hỏi gợi ý, câu mở đầu và bài mẫu (có bài của các bạn lớp 2A7).</p>
 <div class="grid" id="vdList"></div>
-<h2>Vừa học vừa chơi</h2>
-<div class="grid" id="games"></div>
+</details>
+<details class="box2 kho"><summary>Kho đề học kì 1: thi thử, đề của cô, đề luyện</summary>
+<div class="hero" style="margin:14px 0 0"><button class="big b1" id="bExam"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="5" width="40" height="48" rx="6" fill="#fff"/><path d="M16 18h24M16 27h24M16 36h14" stroke="#ff5a4e" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="41" r="11" fill="#ffcf33"/><path d="M41 35v6l4 3" stroke="#1b2250" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>Thi thử phần Đọc hiểu<small>Chọn ngẫu nhiên một đề, làm trong 35 phút, chấm điểm 10 và xem lời giải</small></span></button>
+</div>
+<h3>Đề ôn tập của cô</h3>
+<p class="note">Ba đề “Ôn tập cuối học kì I” phần Đọc cô phát, làm ngay trên máy. Câu viết câu trả lời thì bố mẹ chấm giúp con.</p>
+<div class="row" id="desCo"></div>
+<h3>Đề trong sách và đề luyện thêm</h3>
+<p class="note">Đề tham khảo cuối kì và đề ôn giữa kì trong SGK, cùng 6 đề luyện cùng khung với đề của cô.</p>
+<div class="row" id="desSgk"></div><div class="row" id="desMy" style="margin-top:10px"></div>
+</details>
 <h2 id="hh" hidden>Điểm thi thử gần đây</h2>
 <div class="row" id="hist"></div>
 </section>
@@ -1169,7 +1192,7 @@ GN.bai={ten:'Ghi nhớ theo từng bài trong sách',em:'📗',html:`<p>Mỗi b�
 ${CHUDIEM.map(c=>`<details class="read gnb"${c[0]=='s1'?' open':''}><summary><b>${esc(c[1])}</b> <span class="note">${esc(c[2])}</span></summary>${BAI.filter(b=>b[0]>=c[3]&&b[0]<=c[4]).map(b=>{const s=SGK.find(x=>x[0]==b[0]);return `<div class="gbai"><div class="gbh"><b>Bài ${b[0]}. ${esc(s[1])}</b><small>trang ${s[2]}</small><button class="mini" data-st="b${b[0]}">Đọc & trả lời</button></div><ul><li><b>Viết:</b> ${esc(b[1])}${b[2]?(/[.?!:]$/.test(b[1])?' ':'. ')+esc(b[2]):''}</li><li><b>Luyện từ và câu:</b> ${esc(b[3])}</li><li><b>${b[0]%2?'Nói và nghe':'Luyện viết đoạn'}:</b> ${esc(b[4])}</li></ul></div>`}).join('')}</details>`).join('')}`};
 const GN_ORDER=['bai','chu','tu','cau','dau','phay','ct','hoa','von','noi','doc','nv','vd'];
 function openGN(id){const g=GN[id];stopTimer();stopGame();G=null;$('home').hidden=true;$('play').hidden=false;
- const next=GN_ORDER[(GN_ORDER.indexOf(id)+1)%GN_ORDER.length];
+ const od=GN2_ORDER.includes(id)?GN2_ORDER:GN_ORDER;const next=od[(od.indexOf(id)+1)%od.length];
  const go=g.st?`<button class="go" data-gnq="${id}">Kiểm tra nhanh 3 câu</button><button class="ghost" data-st="${g.st}">Vào luyện trạm này ›</button>`:(id=='nv'||id=='vd')?`<button class="go" data-gngo="${id}">Đến phần ${id=='nv'?'Nghe – viết':'Viết đoạn văn'} ›</button>`:'';
  $('play').innerHTML=`<div class="top"><button class="ghost" id="bHome">‹ Trang chính</button><span class="t">Ghi nhớ</span></div><div class="q gnp"><h3 class="gnt"><span class="gne">${g.em}</span>${esc(g.ten)}</h3>${g.html}
  <div class="act">${go}<button class="ghost" data-gn="${next}">Ghi nhớ tiếp: ${esc(GN[next].ten)}</button></div></div>`;window.scrollTo(0,0)}
@@ -1284,23 +1307,23 @@ const qkey=q=>q.t+'|'+JSON.stringify(q.a)+'|'+(q.h||q.l||q.w||'');
 function addWrong(q){const kk=qkey(q);if(!S.wrong.some(w=>qkey(w)==kk)){const c={...q};if(c.read)c.read={ten:c.read.ten,tg:c.read.tg,text:c.read.text};S.wrong.push(c);if(S.wrong.length>60)S.wrong.shift()}}
 function check(){const q=G.qs[G.i];const g=grade(q,G.u[G.i]);G.done[G.i]=true;tone(g==1);
  if(g<1&&q.k!='open')addWrong(q);else if(G.mode=='wrong'&&g==1)S.wrong=S.wrong.filter(w=>qkey(w)!=qkey(q));save();render()}
-function finish(){stopTimer();const ex=G.mode=='exam';const qs=G.qs;let earned=0,right=0;
+function finish(){stopTimer();markDay();const ex=G.mode=='exam';const qs=G.qs;let earned=0,right=0;
  qs.forEach((q,i)=>{const g=grade(q,G.u[i]);earned+=g;if(g==1)right++});
  const score=Math.round(earned/qs.length*10*4)/4;let h=`<div class="top"><button class="ghost" id="bHome">‹ Trang chính</button><span class="t">${esc(G.title)}</span></div><div class="q res">`;
  if(ex){const d=new Date();if(G.de!=null)S.de[G.de]=Math.max(S.de[G.de]||0,score);S.hist.push({d:`${d.getDate()}/${d.getMonth()+1} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`,s:score});
   qs.forEach((q,i)=>{if(grade(q,G.u[i])<1&&q.k!='open')addWrong(q)});
   const hasOpen=qs.some(q=>q.k=='open');
-  h+=`<div class="sc">${sc(score)} điểm</div><p>${score>=9?'Xuất sắc! Con đọc hiểu rất tốt.':score>=7?'Khá lắm! Xem lại mấy câu sai bên dưới nhé.':'Cố lên! Con đọc lại bài thật chậm rồi làm lại nhé.'}</p><p class="note">Đúng ${right}/${qs.length} câu (quy ra thang 10). Bài thi thật còn phần đọc thành tiếng do cô chấm.${hasOpen?' Câu tự luận máy chỉ chấm sơ bộ (viết hoa đầu câu, có dấu cuối câu), bố mẹ xem lại giúp con nhé.':''}</p>`}
+  h+=`<div class="sc">${sc(score)} điểm</div><p>${score>=9?'Xuất sắc! Con đọc hiểu rất tốt.':score>=7?'Khá lắm! Xem lại mấy câu sai bên dưới nhé.':'Cố lên! Con đọc lại bài thật chậm rồi làm lại nhé.'}</p><p class="note">Đúng ${right}/${qs.length} câu (quy ra thang 10). Con nhớ đọc to cả bài cho bố mẹ nghe nữa nhé.${hasOpen?' Câu tự luận máy chỉ chấm sơ bộ (viết hoa đầu câu, có dấu cuối câu), bố mẹ xem lại giúp con nhé.':''}</p>`}
  else{const r=right/qs.length;const st=r>=.9?3:r>=.7?2:r>=.5?1:0;if(G.st)S.stars[G.st]=Math.max(S.stars[G.st]||0,st);
   h+=`${G.st?stars(st,48):''}<div class="sc">${right}/${qs.length}</div><p>${st==3?'Tuyệt vời! Con giỏi quá!':st==2?'Giỏi lắm! Thêm chút nữa là 3 sao.':st==1?'Được rồi! Luyện thêm để có nhiều sao hơn nhé.':'Mình luyện lại nhé, con sẽ làm được!'}</p>`}
- {const tp={};qs.forEach((q,i)=>{const c=q.tp||(ex?(q.read?'doc':'on'):TP(G.st||(G.mode=='wrong'?'on':'on')));tp[c]=tp[c]||[0,0];tp[c][1]++;if(grade(q,G.u[i])==1)tp[c][0]++});logR(ex?'exam':'practice',G.title,right,qs.length,ex?score:null,tp)}
+ {const tp={};qs.forEach((q,i)=>{const c=q.tp||(ex?(q.read?'doc':'on'):TP(G.st||(G.mode=='wrong'?'on':'on')));tp[c]=tp[c]||[0,0];tp[c][1]++;if(grade(q,G.u[i])==1)tp[c][0]++});for(const k in TEN2)if(tp[k]){tp[TEN2[k]]=tp[k];delete tp[k]}logR(ex?'exam':'practice',G.title,right,qs.length,ex?score:null,tp)}
  save();
  h+=`<div class="act"><button class="go" id="bAgain">Làm lại</button><button class="ghost" id="bHome2">Về trang chính</button></div></div>`;
  const bad=qs.map((q,i)=>[q,i]).filter(([q,i])=>ex||grade(q,G.u[i])<1);
  if(bad.length)h+=`<h2>${ex?'Xem lại bài làm':'Các câu con làm sai'}</h2><div class="rv">${bad.map(([q,i])=>{const g=grade(q,G.u[i]);return `<div class="q"><div class="qn">Câu ${i+1} <span class="tag ${g==1?'ok':'no'}">${g==1?'Đúng':g>0?'Đúng một phần':'Sai'}</span></div><div class="qt">${q.t}</div>${q.k=='gap'&&!q.rows?`<div class="gtext sm">${q.h.replace(/\{(\d)\}/g,(_,k)=>'('+(+k+1)+')')}</div>`:''}<div>Con chọn: <b>${userText(q,G.u[i])}</b></div>${g<1||q.k=='open'?`<div>Đáp án: <b>${ansText(q)}</b></div>`:''}${q.e?`<pre class="note">${q.e}</pre>`:''}</div>`}).join('')}</div>`;
  $('play').innerHTML=h;window.scrollTo(0,0)}
-function again(){const g=G;if(g.mode=='exam')return startDe(g.de);if(g.mode=='wrong')return startWrong();if(g.st)return startSt(g.st);start(g.mode,g.title,g.qs.map(q=>({...q})),{st:g.st,re:g.re})}
-function startSt(id){if(/^b\d+$/.test(id)){const b=SGK.find(x=>x[0]==+id.slice(1));start('prac',`Bài ${b[0]}. ${b[1]}`,round(id),{st:id});return}const n=ST.find(x=>x[0]==id)||CHUDIEM.find(x=>x[0]==id);start('prac',n[1],round(id),{st:id})}
+function again(){const g=G;if(g.mode=='exam')return startDe(g.de);if(g.mode=='wrong')return startWrong();if(g.day)return startDay();if(g.st)return startSt(g.st);start(g.mode,g.title,g.qs.map(q=>({...q})),{st:g.st,re:g.re})}
+function startSt(id){if(/^b\d+$/.test(id)){const b=SGK.find(x=>x[0]==+id.slice(1));start('prac',`Bài ${b[0]}. ${b[1]}`,round(id),{st:id});return}const n=ST.find(x=>x[0]==id)||ST2.find(x=>x[0]==id)||CHUDIEM.find(x=>x[0]==id);start('prac',n[1],round(id),{st:id})}
 function startDe(k){start('exam',`${DE[k].n}: ${DE[k].ten}`,exam(k),{de:k})}
 function startWrong(){if(!S.wrong.length){alertBox('Chưa có câu sai nào để ôn. Con luyện các trạm trước nhé!');return}start('wrong','Ôn lại câu sai',shuf(S.wrong).slice(0,10).map(q=>({...q})))}
 function alertBox(m){$('wn').textContent=m;$('wn').classList.add('pop');setTimeout(()=>$('wn').classList.remove('pop'),400)}
@@ -1354,7 +1377,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  if(b.dataset.nv!=null){openNV(+b.dataset.nv);return}
  if(b.dataset.vd!=null){openVD(+b.dataset.vd);return}
  if(b.dataset.gs){GS[b.dataset.gs]();return}
- if(id=='bExam'){startDe(R(0,DE.length-1));return}
+ if(id=='bExam'){startDe(R(0,DE_HK1-1));return}
+ if(id=='bDay'){startDay();return}
  if(id=='bWrong'){startWrong();return}
  if(GM&&GM.click){GM.click(id,b);if(!G)return}
  if(!G)return;
@@ -1642,6 +1666,226 @@ function openDVT(k){stopTimer();stopGame();G=null;const d=DVT[k];const n=NV[d.nv
 function dvtCT(k){const qs=[...round('ct').slice(0,3),G_.tapLoi(),G_.tapHoa()].map(q=>({...q,tp:q.tp||'ct'}));start('prac',`Đề Viết thử ${k+1}: Bài tập chính tả`,qs)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.dvt!=null)openDVT(+b.dataset.dvt);else if(b.dataset.dvct!=null)dvtCT(+b.dataset.dvct)});
 {const _h=home;home=function(){_h.apply(this,arguments);renderDVT()}}
+
+/* ===== HỌC KÌ 2: chủ điểm “Vẻ đẹp quanh em” (tuần 19–22). Bài đọc ở đây do trang tự soạn theo chủ điểm, không chép SGK ===== */
+const DE_HK1=DE.length,NV_HK1=NV.length,VD_HK1=VD.length;
+const HK2=[
+{w:19,ten:'Bốn chiếc áo của cây bàng',text:`Trước cổng trường em có một cây bàng già. Mỗi mùa, cây lại khoác một chiếc áo mới.
+Mùa xuân, cây mặc áo xanh non. Những búp lá nhỏ xíu như ngọn nến xanh. Mùa hè, chiếc áo chuyển sang màu xanh đậm. Tán lá xòe rộng như chiếc ô che nắng cho chúng em. Mùa thu, cây thay áo vàng, áo đỏ. Gió thổi, lá bay xào xạc khắp sân. Mùa đông, cây trút hết lá, chỉ còn những cành khẳng khiu.
+Bác bảo vệ nói: “Cây đang ngủ đông đấy. Xuân sang, cây sẽ thức dậy.”`,
+qs:()=>[
+F('Cây bàng được trồng ở đâu?',['Trước cổng trường','Giữa cánh đồng','Bên bờ sông'],0,'“Trước cổng trường em có một cây bàng già.”'),
+F('Mùa hè, tán lá bàng được so sánh với gì?',['Ngọn nến xanh','Chiếc ô che nắng','Chiếc quạt giấy'],1,'“Tán lá xòe rộng như chiếc ô che nắng cho chúng em.”'),
+F('Vì sao mùa đông cây bàng chỉ còn những cành khẳng khiu?',['Vì bác bảo vệ chặt cành','Vì cây bị sâu ăn','Vì cây trút hết lá'],2,'“Mùa đông, cây trút hết lá, chỉ còn những cành khẳng khiu.”'),
+F('Bài đọc nói về điều gì?',['Vẻ đẹp của cây bàng qua bốn mùa','Cách trồng cây bàng','Công việc của bác bảo vệ'],0,'Mỗi đoạn tả chiếc áo của cây bàng ở một mùa.'),
+MT('Nối mỗi mùa với màu áo của cây bàng:',['Mùa xuân','Mùa hè','Mùa thu'],['xanh non','xanh đậm','vàng, đỏ'],'Xuân: xanh non. Hè: xanh đậm. Thu: vàng, đỏ.'),
+GP('Chọn dấu chấm hoặc dấu chấm hỏi cho mỗi ô trống:','Vì sao cây bàng rụng lá{0} Vì cây đang ngủ đông{1}',[['.','?'],['.','?']],[1,0],'Câu hỏi có “vì sao” thì đặt dấu chấm hỏi. Câu trả lời đặt dấu chấm.'),
+F('Dòng nào gồm các từ chỉ đặc điểm?',['xanh non, khẳng khiu, già','cây bàng, lá, cành','thổi, bay, ngủ'],0,'“cây bàng, lá, cành” là sự vật; “thổi, bay, ngủ” là hoạt động.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp:','Một năm có mùa xuân mùa hè mùa thu và mùa đông.',[4,6],'Ngăn cách các mùa được kể ra: mùa xuân, mùa hè, mùa thu và mùa đông.'),
+O('Em thích cây bàng vào mùa nào nhất? Vì sao? Viết 1–2 câu.','Em thích cây bàng vào mùa hè vì tán lá xanh che nắng cho chúng em chơi.','Nêu mùa em thích và lí do. Đầu câu viết hoa, cuối câu có dấu chấm.')]},
+{w:19,ten:'Mưa trên đồng quê',text:`Mùa mưa về, cánh đồng quê ngoại của Tí như được tắm mát. Sáng sớm, mưa lất phất như rắc bụi. Đến chiều, mây đen kéo tới, mưa rào ào ào trút xuống. Nước tràn đầy các con mương. Đàn cá rô nhảy lách tách. Mấy chú ếch ngồi trên bờ kêu ộp oạp như gọi nhau đi hội.
+Ngớt mưa, ông ngoại đội nón lá, vác cuốc ra thăm ruộng. Tí mặc áo mưa vàng, lon ton theo sau. Ông chỉ những cây lúa xanh mướt và nói: “Có mưa, lúa mới lớn nhanh. Cả làng ta ai cũng mong mưa đấy!”`,
+qs:()=>[
+F('Buổi sáng, mưa ở quê ngoại Tí như thế nào?',['Ào ào trút xuống','Lất phất như rắc bụi','Không có mưa'],1,'“Sáng sớm, mưa lất phất như rắc bụi.”'),
+F('Ngớt mưa, ông ngoại đi đâu?',['Đi bắt ếch','Đi thăm ruộng','Đi chợ'],1,'“Ngớt mưa, ông ngoại đội nón lá, vác cuốc ra thăm ruộng.”'),
+F('Vì sao cả làng ai cũng mong mưa?',['Vì có mưa, lúa mới lớn nhanh','Vì mưa thì được nghỉ học','Vì mưa thì trời nóng'],0,'“Có mưa, lúa mới lớn nhanh.”'),
+F('Tí mang gì để tránh mưa?',['Nón lá','Chiếc ô','Áo mưa vàng'],2,'“Tí mặc áo mưa vàng, lon ton theo sau.”'),
+MT('Nối con vật với hoạt động trong bài:',['Đàn cá rô','Mấy chú ếch'],['nhảy lách tách','kêu ộp oạp'],'Đàn cá rô nhảy lách tách. Mấy chú ếch kêu ộp oạp.'),
+F('Từ nào tả tiếng mưa to?',['lất phất','ào ào','lon ton'],1,'“mưa rào ào ào trút xuống”. “Lất phất” là mưa nhỏ, “lon ton” tả dáng đi.'),
+F('Câu “Ông ngoại vác cuốc ra thăm ruộng.” thuộc kiểu câu nào?',KIEU,1,'Câu cho biết ông ngoại làm gì → câu nêu hoạt động.'),
+GP('Chọn <b>c</b> hoặc <b>k</b> cho mỗi ô trống:','',[['c','k'],['c','k'],['c','k'],['c','k']],[0,1,0,1],'Viết k trước e, ê, i; viết c trước các chữ còn lại: cánh đồng, kéo tới, cá rô, kêu.',{rows:['_ánh đồng','_éo tới','_á rô','_êu ộp oạp']}),
+O('Viết một câu tả cơn mưa mà em đã thấy.','Chiều qua, mưa rào trút xuống mái nhà nghe ào ào.','Mưa to hay nhỏ? Tiếng mưa thế nào? Nhớ viết hoa đầu câu và có dấu chấm.')]},
+{w:20,ten:'Nồi bánh chưng của bà',text:`Hai mươi tám Tết, cả nhà Na quây quần gói bánh chưng. Bà trải lá dong xanh, đổ gạo nếp trắng, đỗ vàng và thịt lợn vào giữa. Đôi tay bà thoăn thoắt, chiếc bánh vuông vức hiện ra. Bố buộc lạt. Na lau lá giúp bà. Bà gói riêng cho Na một chiếc bánh nhỏ xíu.
+Đêm xuống, nồi bánh sôi sùng sục trên bếp lửa hồng. Na ngồi cạnh bà, nghe bà kể chuyện ngày xưa. Mùi bánh thơm lan khắp sân. Na ước ngày nào cũng là ngày Tết để cả nhà được ở bên nhau như thế này.`,
+qs:()=>[
+F('Cả nhà Na gói bánh chưng vào ngày nào?',['Hai mươi ba Tết','Hai mươi tám Tết','Mùng một Tết'],1,'“Hai mươi tám Tết, cả nhà Na quây quần gói bánh chưng.”'),
+P('Những thứ nào dùng để gói bánh chưng trong bài?',['lá dong','gạo nếp','lá chuối','đỗ','thịt lợn','hạt dưa'],[0,1,3,4],'“Bà trải lá dong xanh, đổ gạo nếp trắng, đỗ vàng và thịt lợn vào giữa.” Bố buộc bánh bằng lạt.'),
+F('Na đã làm gì để giúp bà?',['Buộc lạt','Lau lá','Nhóm bếp'],1,'“Na lau lá giúp bà.” Bố là người buộc lạt.'),
+F('Vì sao Na ước ngày nào cũng là ngày Tết?',['Vì được ăn nhiều bánh','Vì được nghỉ học','Vì cả nhà được ở bên nhau'],2,'“…để cả nhà được ở bên nhau như thế này.”'),
+F('Từ nào tả đôi tay bà gói bánh rất nhanh?',['thoăn thoắt','vuông vức','sùng sục'],0,'“Đôi tay bà thoăn thoắt”. “Vuông vức” tả chiếc bánh, “sùng sục” tả nồi bánh sôi.'),
+SO('Xếp các từ vào đúng nhóm:',['Từ chỉ sự vật','Từ chỉ hoạt động'],[['lá dong',0],['gói',1],['nồi bánh',0],['lau',1],['buộc',1],['gạo nếp',0]],'Sự vật: lá dong, nồi bánh, gạo nếp. Hoạt động: gói, lau, buộc.'),
+CM('Đặt dấu phẩy vào chỗ thích hợp:','Mẹ mua hoa đào bánh kẹo mứt dừa và hạt dưa.',[3,5],'Ngăn cách các thứ mẹ mua: hoa đào, bánh kẹo, mứt dừa và hạt dưa.'),
+F('Câu nào nêu hoạt động?',['Chiếc bánh rất vuông vức.','Bà là người gói bánh khéo nhất nhà.','Bố buộc lạt cho bánh.'],2,'“buộc lạt cho bánh” trả lời câu hỏi Làm gì?'),
+O('Viết một câu kể việc em thường làm để đón Tết.','Em cùng mẹ lau dọn nhà cửa và bày mâm ngũ quả.','Câu nêu hoạt động: Em làm gì?')]},
+{w:20,ten:'Chim sâu gọi mùa xuân',text:`Trời còn lạnh, khu vườn im ắng. Chim sâu bé nhỏ đậu trên cành mận khẳng khiu và cất tiếng hót: “Chích! Chích! Dậy thôi, các bạn ơi!”
+Bác mận già cựa mình. Những nụ hoa trắng li ti hé nở. Chị ong nâu bay ra khỏi tổ, vo ve đi tìm mật. Mấy cây cỏ non cũng rủ nhau nhú lên khỏi mặt đất. Khu vườn bỗng rộn ràng như có hội.
+Bác mận cười hiền: “Cảm ơn cháu. Tiếng hót của cháu đã đánh thức cả khu vườn đấy!” Chim sâu vui lắm. Từ đó, sáng nào chim cũng dậy sớm để hót chào ngày mới.`,
+qs:()=>[
+F('Lúc đầu, khu vườn như thế nào?',['Rộn ràng','Im ắng','Đầy hoa'],1,'“Trời còn lạnh, khu vườn im ắng.”'),
+F('Chim sâu đã làm gì?',['Cất tiếng hót gọi các bạn dậy','Đi tìm mật','Bắt sâu cho bác mận'],0,'“Dậy thôi, các bạn ơi!”'),
+MT('Nối nhân vật với việc xảy ra sau tiếng hót:',['Bác mận','Chị ong nâu','Mấy cây cỏ non'],['hé nở nụ hoa','đi tìm mật','nhú lên khỏi mặt đất'],'Bác mận nở hoa, chị ong nâu đi tìm mật, cỏ non nhú lên khỏi mặt đất.'),
+F('Vì sao bác mận cảm ơn chim sâu?',['Vì chim sâu tặng bác quà','Vì chim sâu ngủ trên cành của bác','Vì tiếng hót đã đánh thức cả khu vườn'],2,'“Tiếng hót của cháu đã đánh thức cả khu vườn đấy!”'),
+F('Từ nào chỉ đặc điểm của nụ hoa mận?',['hé nở','trắng, li ti','bay ra'],1,'“Những nụ hoa trắng li ti hé nở.” “Hé nở” là từ chỉ hoạt động.'),
+F('Dấu câu nào đặt cuối câu “Chim sâu hót hay quá” để khen chim sâu?',['Dấu chấm hỏi','Dấu chấm than','Dấu phẩy'],1,'Câu khen, bộc lộ cảm xúc thì đặt dấu chấm than.'),
+GP('Chọn <b>s</b> hoặc <b>x</b> cho mỗi ô trống:','',[['s','x'],['s','x'],['s','x'],['s','x']],[0,1,0,1],'Viết đúng: chim sâu, mùa xuân, dậy sớm, màu xanh.',{rows:['chim _âu','mùa _uân','dậy _ớm','màu _anh']}),
+ORD('Sắp xếp các từ ngữ thành câu:',['chim sâu','hót','chào ngày mới'],'Câu đúng: “Chim sâu hót chào ngày mới.”'),
+O('Nếu là chim sâu, em sẽ nói gì để gọi mùa xuân đến?','Mùa xuân ơi, về nhanh với chúng tớ nhé!','Đó là lời gọi nên cuối câu có thể đặt dấu chấm than.')]},
+{w:21,ten:'Hạt mưa nhỏ',text:`Một hạt mưa nhỏ rơi từ đám mây xuống. Nó buồn bã nghĩ: “Mình bé xíu thế này thì làm được gì cho đời?”
+Hạt mưa rơi trúng một mầm cây đang khô héo. Mầm cây ngẩng đầu lên: “Ôi, mát quá! Cảm ơn bạn!” Hạt mưa ngạc nhiên lắm. Nó gọi các bạn của mình trên mây. Hàng nghìn hạt mưa cùng rơi xuống. Đất mềm ra, dòng suối đầy nước, cả khu rừng xanh tươi trở lại.
+Hạt mưa nhỏ mỉm cười. Bây giờ nó đã hiểu: nhiều hạt mưa bé nhỏ góp lại sẽ làm được việc thật lớn.`,
+qs:()=>[
+F('Lúc đầu, vì sao hạt mưa buồn?',['Vì nó bị lạc đường','Vì nó nghĩ mình bé xíu, không làm được gì','Vì nó rơi xuống biển'],1,'“Mình bé xíu thế này thì làm được gì cho đời?”'),
+F('Hạt mưa rơi trúng cái gì?',['Một mầm cây đang khô héo','Một dòng suối','Một bông hoa'],0,'“Hạt mưa rơi trúng một mầm cây đang khô héo.”'),
+F('Khi các hạt mưa cùng rơi xuống, khu rừng thế nào?',['Khô héo','Tối om','Xanh tươi trở lại'],2,'“…cả khu rừng xanh tươi trở lại.”'),
+F('Câu chuyện khuyên em điều gì?',['Không nên đi dưới mưa','Nhiều việc nhỏ góp lại sẽ thành việc lớn','Phải ngủ dậy sớm'],1,'“…nhiều hạt mưa bé nhỏ góp lại sẽ làm được việc thật lớn.”'),
+F('Từ nào <b>trái nghĩa</b> với “bé nhỏ”?',['tí hon','to lớn','nhỏ xíu'],1,'“tí hon, nhỏ xíu” cùng nghĩa với “bé nhỏ”.'),
+F('Câu “Khu rừng rất xanh tươi.” thuộc kiểu câu nào?',KIEU,2,'“rất xanh tươi” trả lời câu hỏi Thế nào? → câu nêu đặc điểm.'),
+GP('Chọn từ thích hợp cho mỗi ô trống:','Mầm cây {0} đầu lên. Dòng suối {1} nước.',[['ngẩng','ngủ','nghỉ'],['khô','đầy','vắng']],[0,1],'Mầm cây ngẩng đầu lên. Dòng suối đầy nước.'),
+GP('Chọn <b>ng</b> hoặc <b>ngh</b> cho mỗi ô trống:','',[['ng','ngh'],['ng','ngh'],['ng','ngh'],['ng','ngh']],[1,0,0,1],'Viết ngh trước e, ê, i: nghĩ, nghìn. Viết ng trước các chữ còn lại: ngẩng, ngạc nhiên.',{rows:['suy _ĩ','_ẩng đầu','_ạc nhiên','hàng _ìn']}),
+O('Em đã làm việc nhỏ nào có ích? Viết 1–2 câu.','Em nhặt vỏ hộp sữa bỏ vào thùng rác. Sân trường sạch hơn, em thấy rất vui.','Kể việc em làm và cảm xúc của em.')]},
+{w:21,ten:'Khu vườn của ông nội',text:`Ông nội em có một khu vườn nhỏ sau nhà. Trong vườn có đủ loại cây. Cây cam sai trĩu quả. Cây xoài tỏa bóng mát rượi. Luống rau cải xanh mơn mởn. Góc vườn, khóm hồng đỏ thắm đang khoe sắc.
+Mỗi buổi chiều, em cùng ông ra vườn chăm cây. Ông xới đất, nhổ cỏ. Em xách bình tưới nước cho từng gốc cây. Có hôm, em tìm thấy một chú sâu xanh trên lá cải, ông bảo em nhẹ tay bắt sâu cho rau.
+Ông nói: “Cây cũng như người, có được chăm sóc thì mới khỏe mạnh.” Em mong cây trong vườn lớn thật nhanh.`,
+qs:()=>[
+F('Khu vườn của ông nội ở đâu?',['Trước cổng','Sau nhà','Bên bờ ao'],1,'“Ông nội em có một khu vườn nhỏ sau nhà.”'),
+MT('Nối cây với đặc điểm trong bài:',['Cây cam','Luống rau cải','Khóm hồng'],['sai trĩu quả','xanh mơn mởn','đỏ thắm'],'Cây cam sai trĩu quả, rau cải xanh mơn mởn, khóm hồng đỏ thắm.'),
+F('Bạn nhỏ làm gì để chăm cây?',['Xới đất, nhổ cỏ','Tưới nước, bắt sâu','Hái quả, bẻ cành'],1,'“Em xách bình tưới nước…”, “bắt sâu cho rau”. Ông là người xới đất, nhổ cỏ.'),
+F('Theo ông, vì sao cây cần được chăm sóc?',['Để cây khỏe mạnh','Để cây có nhiều sâu','Để vườn có nhiều cỏ'],0,'“Cây cũng như người, có được chăm sóc thì mới khỏe mạnh.”'),
+P('Chọn các từ ngữ chỉ việc <b>chăm sóc cây</b>:',['tưới nước','bẻ cành','nhổ cỏ','bắt sâu','giẫm lên cỏ','xới đất'],[0,2,3,5],'“bẻ cành, giẫm lên cỏ” làm hại cây.'),
+F('Câu nào nêu hoạt động?',['Khóm hồng đỏ thắm.','Em tưới nước cho cây.','Ông nội là người yêu cây.'],1,'“tưới nước cho cây” trả lời câu hỏi Làm gì?'),
+CM('Đặt dấu phẩy vào chỗ thích hợp:','Ông trồng cây cam cây xoài rau cải và hoa hồng.',[3,5],'Ngăn cách các loại cây: cây cam, cây xoài, rau cải và hoa hồng.'),
+GP('Chọn <b>r</b>, <b>d</b> hoặc <b>gi</b> cho mỗi ô trống:','',[['r','d','gi'],['r','d','gi'],['r','d','gi'],['r','d','gi']],[0,2,1,2],'Viết đúng: luống rau, gieo hạt, quả dưa, giàn mướp.',{rows:['luống _au','_eo hạt','quả _ưa','_àn mướp']}),
+O('Viết một câu kể việc em đã làm để chăm sóc cây.','Sáng Chủ nhật, em tưới nước cho chậu hoa ngoài ban công.','Câu nêu hoạt động: Em làm gì? Cho cây nào?')]},
+{w:22,ten:'Bát cơm của bé Mận',text:`Bữa tối, Mận để thừa nửa bát cơm. Mẹ không mắng mà kể cho Mận nghe câu chuyện về hạt gạo.
+“Để có hạt gạo, bác nông dân phải dậy từ khi gà gáy. Bác cày ruộng, gieo hạt rồi cấy lúa. Trời nắng như đổ lửa, bác vẫn cúi lưng làm cỏ. Mưa bão về, bác lo lúa đổ. Mấy tháng sau, lúa chín vàng, bác mới gặt về, phơi khô rồi xát thành gạo trắng.”
+Mận nhìn bát cơm, thấy từng hạt cơm trắng dẻo như đang mỉm cười. Mận xúc ăn hết sạch, không để rơi hạt nào. Từ đó, Mận luôn nhắc em: “Phải quý hạt gạo nhé!”`,
+qs:()=>[
+F('Lúc đầu, Mận đã làm gì?',['Ăn hết cơm','Để thừa nửa bát cơm','Làm đổ bát cơm'],1,'“Bữa tối, Mận để thừa nửa bát cơm.”'),
+F('Bác nông dân dậy từ lúc nào?',['Khi mặt trời lên cao','Buổi trưa','Khi gà gáy'],2,'“…phải dậy từ khi gà gáy.”'),
+F('Việc nào bác nông dân làm <b>cuối cùng</b>?',['Gieo hạt','Cấy lúa','Phơi khô, xát thành gạo'],2,'Cày ruộng → gieo hạt → cấy lúa → làm cỏ → gặt → phơi khô, xát thành gạo.'),
+F('Vì sao Mận ăn hết sạch bát cơm?',['Vì Mận đói','Vì Mận hiểu hạt gạo rất đáng quý','Vì mẹ mắng Mận'],1,'Nghe mẹ kể chuyện, Mận hiểu nỗi vất vả của bác nông dân và nhắc em phải quý hạt gạo.'),
+F('Từ nào chỉ đặc điểm của hạt cơm trong bài?',['trắng dẻo','mỉm cười','xúc ăn'],0,'“từng hạt cơm trắng dẻo”. Hai từ còn lại chỉ hoạt động.'),
+SO('Xếp các từ vào đúng nhóm:',['Từ chỉ hoạt động','Từ chỉ đặc điểm'],[['cày ruộng',0],['chín vàng',1],['gặt lúa',0],['trắng dẻo',1],['gieo hạt',0],['khô',1]],'Hoạt động: cày ruộng, gặt lúa, gieo hạt. Đặc điểm: chín vàng, trắng dẻo, khô.'),
+F('Câu “Bác nông dân rất chăm chỉ.” thuộc kiểu câu nào?',KIEU,2,'“rất chăm chỉ” trả lời câu hỏi Thế nào? → câu nêu đặc điểm.'),
+GP('Chọn <b>l</b> hoặc <b>n</b> cho mỗi ô trống:','',[['l','n'],['l','n'],['l','n'],['l','n']],[1,0,1,0],'Viết đúng: nông dân, cấy lúa, trời nắng, cúi lưng.',{rows:['_ông dân','cấy _úa','trời _ắng','cúi _ưng']}),
+O('Em sẽ nói gì với bác nông dân? Viết 1–2 câu.','Cháu cảm ơn bác nông dân ạ. Cháu sẽ luôn ăn hết cơm.','Nói lời cảm ơn lễ phép và điều em sẽ làm.')]},
+{w:22,ten:'Con đường tre',text:`Đường về quê nội của Minh đi qua một rặng tre dài. Thân tre thẳng tắp, lá tre nhỏ và nhọn. Buổi sáng, sương còn đọng trên lá long lanh như những viên ngọc. Buổi trưa, tre tỏa bóng mát cho đàn trâu nằm nghỉ. Chiều về, gió thổi, thân tre cọ vào nhau kẽo kẹt như tiếng võng đưa.
+Ông nội lấy tre đan rổ, làm cần câu, vót cho Minh một chiếc sáo nhỏ. Tiếng sáo của Minh vi vu bay trên cánh đồng. Mỗi lần xa quê, Minh lại nhớ rặng tre xanh và tiếng sáo ấy.`,
+qs:()=>[
+F('Thân tre như thế nào?',['Cong queo','Thẳng tắp','Mập mạp'],1,'“Thân tre thẳng tắp, lá tre nhỏ và nhọn.”'),
+F('Sương đọng trên lá tre được so sánh với gì?',['Những viên ngọc','Tiếng võng đưa','Những hạt gạo'],0,'“…long lanh như những viên ngọc.”'),
+MT('Nối buổi trong ngày với cảnh rặng tre:',['Buổi sáng','Buổi trưa','Buổi chiều'],['sương long lanh trên lá','tỏa bóng mát cho đàn trâu','thân tre kêu kẽo kẹt'],'Con đọc lại đoạn 1: sáng, trưa rồi chiều.'),
+F('Ông nội dùng tre làm những gì?',['Bàn, ghế, tủ','Nhà, cầu, thuyền','Rổ, cần câu, sáo'],2,'“Ông nội lấy tre đan rổ, làm cần câu, vót cho Minh một chiếc sáo nhỏ.”'),
+F('Câu nào là câu nêu đặc điểm?',['Lá tre nhỏ và nhọn.','Ông nội đan rổ.','Minh là học sinh lớp 2.'],0,'“nhỏ và nhọn” trả lời câu hỏi Thế nào?'),
+F('Từ nào tả âm thanh?',['long lanh','kẽo kẹt','thẳng tắp'],1,'“kẽo kẹt” là tiếng thân tre cọ vào nhau. Hai từ còn lại tả điều mắt nhìn thấy.'),
+GP('Chọn <b>iêt</b> hoặc <b>iêc</b> (thêm dấu thanh) cho mỗi ô trống:','',[['iết','iếc'],['iệt','iệc'],['iết','iếc'],['iệt','iệc']],[1,1,0,0],'Viết đúng: chiếc sáo, làm việc, viết thư, nhiệt kế.',{rows:['ch_ sáo','làm v_','v_ thư','nh_ kế']}),
+CM('Đặt dấu phẩy vào chỗ thích hợp:','Ông dùng tre làm rổ cần câu ống sáo và chiếc quạt.',[4,6],'Ngăn cách các đồ vật: rổ, cần câu, ống sáo và chiếc quạt.'),
+O('Viết một câu tả một cảnh đẹp ở quê em hoặc nơi em ở.','Hồ nước gần nhà em trong xanh và phẳng lặng.','Câu nêu đặc điểm: cảnh đó thế nào? màu gì? có gì đẹp?')]}];
+HK2.forEach((d,i)=>DE.push({n:`Phiếu tuần ${d.w}, số ${i%2+1}`,ten:d.ten,text:d.text,qs:d.qs,hk2:1,w:d.w}));
+/* ---------- các trạm mới ---------- */
+const HQ=(L)=>()=>{const x=pick(L);return Q(x[0],x[1],x[2],x[3])};
+const HSO=(t,g,B,e)=>()=>{const it=B.flatMap((b,i)=>shuf(b).slice(0,3).map(w=>[w,i]));return SO(t,g,it,g.map((n,i)=>`${n}: ${it.filter(z=>z[1]==i).map(z=>z[0]).join(', ')}`).join('. ')+'.')};
+const HMT=(t,B)=>()=>{const L=shuf(B).slice(0,4);return MT(t,L.map(x=>x[0]),L.map(x=>x[1]),L.map(x=>`${x[0]} – ${x[1]}`).join('; ')+'.')};
+const HP=(t,Y,N,e)=>()=>{const r=shuf(Y).slice(0,3);const o=shuf([...r,...shuf(N).slice(0,3)]);return P(t,o,r.map(x=>o.indexOf(x)),`${e}: ${r.join(', ')}.`)};
+const HF=L=>()=>{const x=pick(L);const o=shuf([x[1],...x[2]]);return GP('Chọn từ thích hợp cho chỗ trống:',x[0].replace('_','{0}'),[o],[o.indexOf(x[1])],`Câu đúng: “${x[0].replace('_',x[1])}”`)};
+T.mua=[
+HQ([['Ở miền Bắc nước ta, một năm có mấy mùa?','Bốn mùa: xuân, hạ, thu, đông',['Hai mùa: mùa mưa, mùa khô','Ba mùa: xuân, hạ, đông'],'Miền Bắc có bốn mùa: xuân, hạ (hè), thu, đông.'],['Ở miền Nam nước ta, một năm có những mùa nào?','Mùa mưa và mùa khô',['Mùa xuân và mùa thu','Mùa hè và mùa đông'],'Miền Nam có hai mùa: mùa mưa và mùa khô.'],['Mùa nào nóng nhất trong năm ở miền Bắc?','Mùa hè',['Mùa xuân','Mùa thu','Mùa đông'],'Mùa hè nắng nóng, có tiếng ve kêu.'],['Mùa nào có gió lạnh, phải mặc áo ấm?','Mùa đông',['Mùa hè','Mùa thu','Mùa xuân'],'Mùa đông trời lạnh.'],['Tết Nguyên đán đến vào mùa nào?','Mùa xuân',['Mùa hè','Mùa thu','Mùa đông'],'Tết Nguyên đán mở đầu mùa xuân.'],['Đêm Trung thu rước đèn vào mùa nào?','Mùa thu',['Mùa xuân','Mùa hè','Mùa đông'],'Rằm tháng Tám là Tết Trung thu, vào mùa thu.'],['Từ nào còn được dùng để gọi mùa hè?','mùa hạ',['mùa đông','mùa khô','mùa gặt'],'Mùa hè còn gọi là mùa hạ.']]),
+HSO('Xếp các từ ngữ vào mùa thích hợp:',['Mùa hè','Mùa đông'],[['nắng chói chang','tiếng ve','hoa phượng đỏ','đi tắm biển'],['gió lạnh buốt','áo len ấm','khăn quàng cổ','cây trơ cành']]),
+HSO('Xếp các từ ngữ vào mùa thích hợp:',['Mùa xuân','Mùa thu'],[['hoa đào nở','cây đâm chồi nảy lộc','mưa phùn','Tết Nguyên đán'],['đêm trăng rằm rước đèn','lá vàng rơi','gió heo may','hương cốm mới']]),
+HMT('Nối từ ngữ với lời giải thích:',[['mưa rào','mưa to, đến nhanh rồi tạnh'],['mưa phùn','mưa hạt rất nhỏ, bay như bụi'],['mưa đá','mưa có những cục nước đá rơi xuống'],['cầu vồng','dải nhiều màu trên trời sau mưa']]),
+HP('Chọn các từ ngữ tả <b>mưa</b>:',['lất phất','rào rào','tí tách','ào ào','tầm tã'],['chói chang','thẳng tắp','vàng óng','rực rỡ'],'Từ ngữ tả mưa'),
+HF([['Mùa hè, ve kêu _ trên cành phượng.','râm ran',['lất phất','lạnh buốt']],['Mùa đông, gió thổi _.','lạnh buốt',['nóng nực','chói chang']],['Mùa xuân, cây cối _ nảy lộc.','đâm chồi',['trút lá','khô héo']],['Mùa thu, bầu trời _ và cao vời vợi.','trong xanh',['đen kịt','oi bức']],['Trời nắng to, em đội _ khi ra đường.','mũ',['khăn len','găng tay']],['Trời mưa, em mặc _ để khỏi ướt.','áo mưa',['áo len','áo phông']]]),
+HMT('Nối thời tiết với đồ vật em cần dùng:',[['trời mưa','áo mưa, ủng'],['trời nắng to','mũ, kính râm'],['trời lạnh','áo len, khăn quàng'],['trời nóng nực','quạt điện']])];
+T.tet=[
+HSO('Xếp các từ ngữ ngày Tết vào đúng nhóm:',['Món ăn','Hoa, cây ngày Tết'],[['bánh chưng','bánh tét','mứt dừa','thịt đông'],['hoa đào','hoa mai','cây quất','cây nêu']]),
+HSO('Xếp các từ ngữ ngày Tết vào đúng nhóm:',['Sự vật','Hoạt động'],[['phong bao lì xì','mâm ngũ quả','câu đối','pháo hoa'],['chúc Tết','gói bánh','dọn nhà','đi chợ hoa']]),
+HP('Chọn các hoạt động thường có trong <b>ngày Tết</b>:',['chúc Tết ông bà','gói bánh chưng','xem pháo hoa','bày mâm ngũ quả','đi chợ hoa'],['đi khai giảng','rước đèn ông sao','đi tắm biển','nộp bài kiểm tra'],'Hoạt động ngày Tết'),
+HQ([['Đêm cuối cùng của năm cũ gọi là gì?','Đêm giao thừa',['Đêm rằm','Đêm Trung thu'],'Giao thừa là lúc năm cũ chuyển sang năm mới.'],['Loài hoa nào thường có trong ngày Tết ở miền Bắc?','Hoa đào',['Hoa phượng','Hoa sen'],'Miền Bắc có hoa đào, miền Nam có hoa mai.'],['Loài hoa nào thường có trong ngày Tết ở miền Nam?','Hoa mai',['Hoa sữa','Hoa phượng'],'Miền Nam có hoa mai vàng.'],['Bánh tét có hình gì?','Hình trụ dài',['Hình vuông','Hình tròn dẹt'],'Bánh chưng thường vuông, bánh tét hình trụ dài.'],['Lời chúc nào phù hợp để chúc ông bà?','Cháu chúc ông bà mạnh khỏe, sống lâu ạ.',['Chúc ông bà học giỏi.','Chúc ông bà mau lớn.'],'Chúc ông bà sức khỏe, nói năng lễ phép, có “ạ”.'],['Lời chúc nào phù hợp để chúc bạn?','Chúc bạn năm mới vui vẻ, học giỏi!',['Chúc bạn sống lâu trăm tuổi ạ.','Cháu chúc bạn mạnh khỏe ạ.'],'Với bạn bè, em xưng hô “bạn, cậu” và chúc vui vẻ, học giỏi.'],['Khi được mừng tuổi, em nên làm gì?','Nhận bằng hai tay và nói lời cảm ơn',['Mở ra đếm ngay','Chạy đi không nói gì'],'Nhận quà bằng hai tay và cảm ơn là lễ phép.']]),
+HF([['Mẹ bày _ ngũ quả lên bàn thờ.','mâm',['cành','bao']],['Bà gói bánh chưng bằng lá _.','dong',['bàng','sen']],['Em _ Tết ông bà nội.','chúc',['gói','nấu']],['Hoa mai nở _ trước sân.','vàng rực',['đen nhánh','xanh lè']],['Đêm giao thừa, cả nhà ngắm _ sáng rực bầu trời.','pháo hoa',['cầu vồng','mưa phùn']]]),
+()=>ORD('Sắp xếp các từ ngữ thành câu:',...pick([[['cả nhà em','quây quần','bên mâm cơm ngày Tết'],'Câu đúng: “Cả nhà em quây quần bên mâm cơm ngày Tết.”'],[['em','cùng bố','trang trí cành đào'],'Câu đúng: “Em cùng bố trang trí cành đào.”'],[['mùi bánh chưng','thơm','khắp nhà'],'Câu đúng: “Mùi bánh chưng thơm khắp nhà.”']]))];
+T.cay=[
+HSO('Xếp các cây vào đúng nhóm:',['Cây ăn quả','Cây hoa'],[['cây cam','cây xoài','cây nhãn','cây vải'],['hoa cúc','hoa hồng','hoa lan','hoa hướng dương']]),
+HSO('Xếp các cây vào đúng nhóm:',['Cây lấy bóng mát','Cây rau'],[['cây bàng','cây phượng','cây đa','cây xà cừ'],['rau cải','xà lách','rau muống','bắp cải']]),
+HSO('Xếp các từ chỉ sự vật trong thiên nhiên:',['Trên bầu trời','Trên mặt đất'],[['mây','mặt trăng','ngôi sao','cầu vồng'],['dòng sông','ngọn núi','cánh đồng','con suối']]),
+HP('Chọn các việc làm để <b>chăm sóc cây</b>:',['tưới nước','bắt sâu','nhổ cỏ','bón phân','vun gốc'],['bẻ cành','ngắt lá','giẫm lên cỏ','khắc chữ lên thân cây'],'Việc chăm sóc cây'),
+HMT('Nối bộ phận của cây với ích lợi:',[['rễ','hút nước nuôi cây'],['tán lá','tỏa bóng mát'],['hoa','khoe sắc, tỏa hương'],['quả','cho ta ăn, thơm ngon']]),
+HMT('Nối sự vật với từ chỉ đặc điểm:',[['bầu trời đêm','lấp lánh sao'],['ngọn núi','cao vút'],['cánh đồng lúa chín','vàng óng'],['mặt trăng rằm','tròn vành vạnh'],['dòng suối','trong vắt']]),
+HF([['Bác nông dân _ hạt trên luống đất mới.','gieo',['bẻ','ngắt']],['Cánh đồng lúa chín _ như tấm thảm.','vàng óng',['xanh lè','đen nhánh']],['Rễ cây _ sâu xuống lòng đất.','đâm',['nở','rụng']],['Cây đa già tỏa bóng _ cả sân đình.','mát rượi',['nóng ran','ồn ào']],['Lũy tre làng _ soi bóng xuống ao.','xanh mát',['đỏ rực','trắng xóa']],['Hạt mầm _ dậy sau cơn mưa xuân.','thức',['rơi','chạy']]])];
+/* câu hỏi hay câu kể: [câu, dấu] */
+const DC2=[['Mùa này là mùa gì{0}','?'],['Mùa thu trời rất mát{0}','.'],['Vì sao lá cây rụng{0}','?'],['Bà đang gói bánh chưng{0}','.'],['Khi nào hoa phượng nở{0}','?'],['Hoa phượng nở vào mùa hè{0}','.'],['Bạn có thích mùa đông không{0}','?'],['Ai tưới nước cho cây hồng{0}','?'],['Ông nội tưới nước cho cây hồng{0}','.'],['Tết này bạn về quê ở đâu{0}','?'],['Tết này em về quê ngoại{0}','.'],['Bao giờ trời tạnh mưa{0}','?'],['Đàn chim én bay về đón mùa xuân{0}','.'],['Cây nào cho quả ngọt nhất{0}','?']];
+const DCN2=[['Mai ơi, hôm nay trời có mưa không{0} Mẹ nói chiều nay trời sẽ mưa{1} Thế bạn có mang áo mưa không{2}',[1,0,1]],['Cây gì cao quá vậy bà{0} Đó là cây dừa cháu ạ{1} Bao giờ cây có quả hả bà{2}',[1,0,1]],['Bố đang trồng cây gì thế ạ{0} Bố trồng cây quất{1} Con giúp bố tưới nước nhé{2}',[1,0,[0,1]]],['Hè đến rồi{0} Ve kêu râm ran{1} Bạn có nghe thấy không{2}',[0,0,1]]];
+T.dc2=[
+()=>{const d=pick(DC2);return GP('Chọn dấu chấm hoặc dấu chấm hỏi:',d[0],[['.','?']],[d[1]=='?'?1:0],d[1]=='?'?'Câu dùng để hỏi thì cuối câu đặt dấu chấm hỏi.':'Câu dùng để kể thì cuối câu đặt dấu chấm.')},
+()=>{const d=pick(DCN2);return GP('Chọn dấu chấm hoặc dấu chấm hỏi cho mỗi ô trống:',d[0],d[1].map(()=>['.','?']),d[1],'Tìm các từ để hỏi: gì, nào, vì sao, khi nào, có … không. Câu có từ để hỏi thì đặt dấu chấm hỏi.')},
+()=>{const y=pick(DC2.filter(d=>d[1]=='?'))[0].replace('{0}','');const n=shuf(DC2.filter(d=>d[1]=='.')).slice(0,2).map(d=>d[0].replace('{0}',''));return Q('Câu nào cần đặt <b>dấu chấm hỏi</b> ở cuối?',y,n,`“${y}?” là câu dùng để hỏi.`,{txt:1})},
+()=>{const x=pick([['Hoa đào nở vào mùa xuân.','Khi nào hoa đào nở?',['Hoa đào nở ở đâu?','Hoa đào màu gì?']],['Ông trồng cây sau vườn.','Ông trồng cây ở đâu?',['Ông trồng cây khi nào?','Ai trồng cây?']],['Bà gói bánh chưng.','Bà làm gì?',['Bà ở đâu?','Bà thế nào?']],['Lá tre nhỏ và nhọn.','Lá tre thế nào?',['Lá tre ở đâu?','Lá tre làm gì?']],['Em nghỉ hè vào tháng Sáu.','Khi nào em nghỉ hè?',['Em nghỉ hè ở đâu?','Em nghỉ hè với ai?']]]);return Q(`Câu hỏi nào phù hợp với câu trả lời: <i>“${x[0]}”</i>?`,x[1],x[2],`“${x[1]}” – “${x[0]}”`,{txt:1})}];
+/* câu nêu hoạt động / nêu đặc điểm theo chủ điểm */
+const CB2=[['Đàn chim én','bay về báo mùa xuân','hd'],['Bác nông dân','gặt lúa trên đồng','hd'],['Em','tưới nước cho cây','hd'],['Bà ngoại','gói bánh chưng','hd'],['Chú ong','hút mật hoa','hd'],['Các bạn nhỏ','thả diều trên đê','hd'],['Bố','trồng cây đào trước ngõ','hd'],['Bầu trời mùa thu','rất trong xanh','dd'],['Lũy tre làng','xanh mướt','dd'],['Cánh đồng lúa chín','vàng óng','dd'],['Dòng suối','trong vắt','dd'],['Bông hoa hồng','đỏ thắm','dd'],['Quả cam chín','ngọt và mọng nước','dd'],['Ngày Tết','thật đông vui','dd']];
+const K2N={hd:'Câu nêu hoạt động',dd:'Câu nêu đặc điểm'};
+T.kc2=[
+()=>{const c=pick(CB2);return F(`Câu <i>“${c[0]} ${c[1]}.”</i> là:`,[K2N.hd,K2N.dd],c[2]=='hd'?0:1,c[2]=='hd'?`“${c[1]}” trả lời câu hỏi Làm gì? → câu nêu hoạt động.`:`“${c[1]}” trả lời câu hỏi Thế nào? → câu nêu đặc điểm.`)},
+()=>{const k=pick(['hd','dd']);const y=pick(CB2.filter(c=>c[2]==k));const n=shuf(CB2.filter(c=>c[2]!=k)).slice(0,2);return Q(`Câu nào là <b>${K2N[k].toLowerCase()}</b>?`,`${y[0]} ${y[1]}.`,n.map(c=>`${c[0]} ${c[1]}.`),`“${y[1]}” trả lời câu hỏi ${k=='hd'?'Làm gì?':'Thế nào?'}`,{txt:1})},
+()=>{const it=shuf(CB2.filter(c=>c[2]=='hd')).slice(0,2).concat(shuf(CB2.filter(c=>c[2]=='dd')).slice(0,2));return SO('Xếp các câu vào đúng nhóm:',[K2N.hd,K2N.dd],it.map(c=>[`${c[0]} ${c[1]}.`,c[2]=='hd'?0:1]),'Hỏi “Làm gì?” → câu nêu hoạt động. Hỏi “Thế nào?” → câu nêu đặc điểm.')},
+()=>{const L=shuf([['Bầu trời mùa thu','rất trong xanh'],['Cánh đồng lúa chín','vàng óng'],['Bông hoa hồng','đỏ thắm'],['Quả cam chín','ngọt và mọng nước'],['Ngày Tết','thật đông vui']]).slice(0,3);return MT('Nối để được câu nêu đặc điểm đúng nhất:',L.map(c=>c[0]),L.map(c=>c[1]),L.map(c=>`${c[0]} ${c[1]}.`).join(' '))}];
+/* chính tả tuần 19–22: [chữ có _, các lựa chọn, đáp án] */
+const CT2=[
+[19,'c / k',['c','k'],[['_ánh diều',0],['_ẹo dừa',1],['_im tiêm',1],['_ầu vồng',0],['_ể chuyện',1],['_ơn mưa',0],['cái _ính',1],['_ây cầu',0]]],
+[19,'ch / tr',['ch','tr'],[['_ú mưa',1],['_ong chóng',0],['nắng _ói chang',0],['mặt _ời',1],['cây _e',1],['_ồi non',0],['_ận mưa',1],['buổi _iều',0]]],
+[19,'ac / at',null,[['thùng r_',['ác','át'],0],['ca h_',['ác','át'],1],['bãi c_',['ác','át'],1],['củ l_',['ạc','ạt'],0],['th_ nước',['ác','át'],0],['h_ mưa',['ạc','ạt'],1],['bản nh_',['ạc','ạt'],0],['gió m_',['ác','át'],1]]],
+[20,'g / gh',['g','gh'],[['_i bài',1],['_ói bánh',0],['_é thăm',1],['_ạo nếp',0],['bàn _ế',1],['_à trống',0],['_ánh hoa',0],['_ềnh đá',1]]],
+[20,'s / x',['s','x'],[['mùa _uân',1],['hoa _en',0],['dòng _ông',0],['_anh mướt',1],['buổi _áng',0],['_ương sớm',0],['_ới đất',1],['đồng _u',1]]],
+[20,'ut / uc',null,[['hoa c_',['úc','út'],0],['ch_ Tết',['úc','út'],0],['ngòi b_',['úc','út'],1],['c_ áo',['úc','út'],0],['năm ph_',['úc','út'],1],['h_ mật',['úc','út'],1],['x_ đất',['úc','út'],0],['l_ lọi',['ục','ụt'],0]]],
+[21,'ng / ngh',['ng','ngh'],[['_ọn cỏ',0],['_ỉ ngơi',1],['_ắm trăng',0],['lắng _e',1],['_ày Tết',0],['con _é',1],['_ọt ngào',0],['_ề nông',1]]],
+[21,'r / d / gi',['r','d','gi'],[['cơn _ó',2],['_ừng cây',0],['_ưa hấu',1],['_eo hạt',2],['_ễ cây',0],['quả _ừa',1],['_àn mướp',2],['lá _ụng',0]]],
+[21,'ưc / ưt',null,[['m_ dừa',['ức','ứt'],1],['th_ dậy',['ức','ứt'],0],['s_ khỏe',['ức','ứt'],0],['vết n_',['ức','ứt'],1],['b_ tranh',['ức','ứt'],0],['đ_ dây',['ức','ứt'],1],['nóng n_',['ực','ựt'],0],['v_ rác',['ức','ứt'],1]]],
+[22,'l / n',['l','n'],[['_ũy tre',0],['_ương rẫy',1],['cây _úa',0],['_úi cao',1],['_ấp lánh',0],['_ước suối',1],['hạt _úa',0],['mùa _ước nổi',1]]],
+[22,'iêt / iêc',null,[['v_ chữ',['iết','iếc'],0],['x_ thú',['iết','iếc'],1],['bữa t_',['iệc','iệt'],0],['hiểu b_',['iết','iếc'],0],['ch_ lá',['iết','iếc'],1],['thời t_',['iết','iếc'],0],['công v_',['iệc','iệt'],0],['nh_ độ',['iệt','iệc'],0]]],
+[22,'uynh / uych',null,[['phụ h_',['uynh','uych'],0],['ngã h_',['uỵnh','uỵch'],1],['kh_ tay',['uỳnh','uỳch'],0],['h_ tay',['uých','uýnh'],0]]]];
+const ct2L=w=>CT2.filter(g=>!w||g[0]==w).map(([k,n,o,L])=>[k,n,L.map(x=>o?[x[0],o,x[1]]:x)]);
+const ct2Gap=w=>{const g=pick(ct2L(w));const L=shuf(g[2]).slice(0,4);return GP(`Chọn <b>${g[1]}</b> cho mỗi ô trống:`,'',L.map(x=>x[1]),L.map(x=>x[2]),`Viết đúng: ${L.map(x=>fillW(x[0],x[1][x[2]])).join(', ')}. ${ctRule(g[1])}`,{rows:L.map(x=>x[0])})};
+T.ct2=[()=>ct2Gap(),()=>ct2Gap(),()=>ct2Gap(),
+()=>{const all=ct2L().flatMap(g=>g[2]);const x=pick(all);const bad=fillW(x[0],x[1][(x[2]+1)%x[1].length]);const r=shuf(all.filter(z=>z[0]!=x[0])).slice(0,2).map(z=>fillW(z[0],z[1][z[2]]));return Q('Từ nào viết <b>sai chính tả</b>?',bad,r,`“${bad}” sai, phải viết là “${fillW(x[0],x[1][x[2]])}”.`)},
+()=>{const all=ct2L().flatMap(g=>g[2]);const x=pick(all);const ok=fillW(x[0],x[1][x[2]]);const y=shuf(all.filter(z=>z[0]!=x[0])).slice(0,1)[0];return Q('Từ nào viết <b>đúng chính tả</b>?',ok,[...x[1].filter((_,i)=>i!=x[2]).map(o=>fillW(x[0],o)),fillW(y[0],y[1][(y[2]+1)%y[1].length])],`Viết đúng là “${ok}”.`)}];
+const ST2=[['mua','Bốn mùa và thời tiết','Tuần 19 · từ ngữ về các mùa, mưa nắng'],['dc2','Dấu chấm, dấu chấm hỏi','Tuần 19–20 · câu kể hay câu hỏi, đặt câu hỏi phù hợp'],['tet','Từ ngữ về ngày Tết','Tuần 20 · món ăn, hoạt động, lời chúc Tết'],['cay','Cây cối và thiên nhiên','Tuần 21–22 · các loài cây, việc chăm sóc cây, cảnh vật'],['kc2','Câu nêu hoạt động, đặc điểm','Tuần 21–22 · Làm gì? Thế nào?'],['ct2','Chính tả tuần 19–22','c/k, ch/tr, g/gh, s/x, ng/ngh, r/d/gi, l/n và các vần mới']];
+/* tên gửi thẳng vào báo cáo phụ huynh (máy chủ chưa biết mã mới) */
+const TEN2={mua:'Từ ngữ bốn mùa',dc2:'Dấu chấm, chấm hỏi',tet:'Từ ngữ ngày Tết',cay:'Từ ngữ cây cối, thiên nhiên',kc2:'Câu nêu hoạt động, đặc điểm',ct2:'Chính tả học kì 2'};
+/* ---------- nghe – viết, viết đoạn văn (bài tự soạn) ---------- */
+NV.push(
+['Mùa hè đến','Tuần 19','Mùa hè đến, nắng vàng trải khắp sân trường. Hoa phượng nở đỏ rực. Trên cành cao, tiếng ve kêu râm ran. Chiều chiều, chúng em rủ nhau thả diều trên bờ đê. Cánh diều chao lượn giữa bầu trời trong xanh.'],
+['Sáng mùng một','Tuần 20','Sáng mùng một Tết, cả nhà em dậy thật sớm. Em mặc bộ quần áo mới và chúc ông bà mạnh khỏe. Ông bà mỉm cười, mừng tuổi cho em. Ngoài sân, cành đào khoe những bông hoa hồng thắm.'],
+['Cây xoài của bà','Tuần 21','Trước nhà bà có một cây xoài rất to. Mùa xuân, hoa xoài nở từng chùm vàng nhạt. Đến mùa hè, quả chín lúc lỉu trên cành. Bà hái những quả ngon nhất để dành cho các cháu.'],
+['Đồng lúa chín','Tuần 22','Lúa chín vàng khắp cánh đồng làng em. Gió thổi, sóng lúa nhấp nhô chạy mãi ra xa. Các bác nông dân gặt lúa, tiếng cười nói rộn ràng. Mùi lúa mới thơm nhẹ bay theo con đường làng.']);
+VD.push(
+['tranhmua','Tả một đồ vật em dùng để tránh mưa hoặc tránh nắng','Tuần 19',['Em tả đồ vật nào?','Đồ vật đó có đặc điểm gì (hình dạng, màu sắc)?','Em dùng nó khi nào, để làm gì?','Tình cảm của em với đồ vật đó thế nào?'],['Đồ vật em muốn tả là …','Nó có màu …, hình …','Khi trời …, em dùng nó để …','Em rất …'],[['Bài mẫu','Mẹ mua cho em một chiếc ô rất xinh. Chiếc ô màu xanh da trời, có in hình những chú thỏ trắng. Khi mở ra, ô tròn như một cây nấm lớn. Trời mưa hay trời nắng, ô đều che cho em trên đường đi học. Em rất yêu quý chiếc ô nhỏ của mình.']]],
+['thiep','Viết tấm thiệp chúc Tết gửi người thân hoặc bạn bè','Tuần 20',['Em gửi thiệp cho ai?','Em gửi nhân dịp nào?','Em chúc điều gì?','Em tên là gì (người viết)?'],['… yêu quý!','Nhân dịp năm mới, … ','… chúc …','… của …'],[['Thiệp gửi ông bà','Ông bà yêu quý! Nhân dịp năm mới, cháu chúc ông bà luôn mạnh khỏe và vui vẻ. Cháu mong Tết này được về quê gói bánh chưng cùng ông bà. Cháu của ông bà.'],['Thiệp gửi bạn','Lan thân mến! Năm mới đến rồi, mình chúc bạn luôn vui vẻ và học giỏi. Mình mong chúng mình mãi là bạn tốt. Bạn của Lan.']]],
+['chamcay','Kể lại việc em hoặc người thân chăm sóc cây','Tuần 21',['Em (hoặc người thân) đã làm việc gì để chăm sóc cây?','Việc đó diễn ra ở đâu, khi nào?','Em đã làm việc đó như thế nào?','Kết quả ra sao? Em cảm thấy thế nào?'],['Cuối tuần, em … ','Em làm việc đó ở …','Đầu tiên, em … Sau đó, em …','Em cảm thấy …'],[['Bài mẫu','Sáng Chủ nhật, em cùng bố chăm sóc chậu hoa hồng ở ban công. Bố xới đất cho tơi xốp, còn em nhổ cỏ. Sau đó, em lấy bình tưới nhẹ nước vào gốc cây. Mấy hôm sau, cây nở một bông hoa đỏ thắm. Em rất vui vì đã giúp cây lớn lên.']]],
+['sukien','Kể lại một sự việc em đã chứng kiến hoặc tham gia ở nơi em sống','Tuần 22',['Sự việc đó là gì? Diễn ra ở đâu, khi nào?','Có những ai tham gia?','Mọi người đã làm gì?','Em cảm thấy thế nào?'],['Tuần trước, ở … có …','Tham gia có …','Mọi người …','Em cảm thấy …'],[['Bài mẫu','Sáng thứ Bảy, khu phố em tổ chức dọn vệ sinh. Các bác, các cô và chúng em đều tham gia. Người lớn quét đường, cắt cỏ, còn chúng em nhặt rác bỏ vào túi. Một lúc sau, con đường đã sạch sẽ, thoáng mát. Em rất vui vì được góp sức nhỏ của mình.']]]);
+/* ---------- ghi nhớ ---------- */
+Object.assign(GN,{
+mua:{ten:'Bốn mùa và thời tiết',em:'🌤️',st:'mua',html:`<table class="gt"><tr><th>Mùa</th><th>Từ ngữ thường gặp</th></tr><tr><td><b>Xuân</b></td><td>ấm áp, mưa phùn, hoa đào, đâm chồi nảy lộc, chim én</td></tr><tr><td><b>Hè (hạ)</b></td><td>nóng nực, nắng chói chang, tiếng ve, hoa phượng, mưa rào</td></tr><tr><td><b>Thu</b></td><td>mát mẻ, gió heo may, lá vàng rơi, trời trong xanh, Trung thu</td></tr><tr><td><b>Đông</b></td><td>lạnh buốt, gió bấc, áo len, cây trơ cành</td></tr></table><p>Miền Nam nước ta có hai mùa: <b>mùa mưa</b> và <b>mùa khô</b>.</p><div class="tip">💡 Từ tả mưa: <i>lất phất</i> (mưa nhỏ), <i>tí tách, rào rào, ào ào</i> (tiếng mưa), <i>tầm tã</i> (mưa to, kéo dài).</div>`},
+dc2:{ten:'Dấu chấm, dấu chấm hỏi',em:'❓',st:'dc2',html:`<p>Câu dùng để <b>kể</b>: cuối câu đặt <b>dấu chấm (.)</b>. Câu dùng để <b>hỏi</b>: cuối câu đặt <b>dấu chấm hỏi (?)</b>.</p><div class="ex">Khi nào hoa phượng nở<b>?</b> – Hoa phượng nở vào mùa hè<b>.</b></div><div class="tip">💡 Từ để hỏi: <i>ai, gì, nào, đâu, khi nào, bao giờ, vì sao, thế nào, có … không</i>. Thấy từ để hỏi thì nghĩ đến dấu chấm hỏi.</div>`},
+tet:{ten:'Từ ngữ về ngày Tết',em:'🧧',st:'tet',html:`<table class="gt"><tr><td><b>Món ăn</b></td><td>bánh chưng, bánh tét, mứt, giò, thịt đông</td></tr><tr><td><b>Hoa, cây</b></td><td>hoa đào, hoa mai, cây quất, cây nêu</td></tr><tr><td><b>Hoạt động</b></td><td>dọn nhà, gói bánh, bày mâm ngũ quả, chúc Tết, mừng tuổi, xem pháo hoa</td></tr></table><div class="ex"><b>Lời chúc:</b> Cháu chúc ông bà mạnh khỏe, sống lâu ạ. · Chúc bạn năm mới vui vẻ, học giỏi!</div><div class="tip">💡 <b>Thiệp chúc Tết</b> có: lời gọi người nhận, lời chúc, tên người viết.</div>`},
+cay:{ten:'Cây cối và thiên nhiên',em:'🌳',st:'cay',html:`<table class="gt"><tr><td><b>Cây ăn quả</b></td><td>cam, xoài, nhãn, vải, bưởi</td></tr><tr><td><b>Cây bóng mát</b></td><td>bàng, phượng, đa, xà cừ</td></tr><tr><td><b>Bộ phận của cây</b></td><td>rễ, gốc, thân, cành, lá, hoa, quả</td></tr><tr><td><b>Việc chăm sóc</b></td><td>tưới nước, bón phân, bắt sâu, nhổ cỏ, vun gốc</td></tr><tr><td><b>Cảnh vật</b></td><td>bầu trời trong xanh, ngọn núi cao vút, dòng suối trong vắt, lúa chín vàng óng</td></tr></table>`},
+kc2:{ten:'Câu nêu hoạt động, câu nêu đặc điểm',em:'💬',st:'kc2',html:`<table class="gt"><tr><td><b>Câu nêu hoạt động</b></td><td>Trả lời câu hỏi <b>Làm gì?</b><br><i>Bác nông dân <u>gặt lúa trên đồng</u>.</i></td></tr><tr><td><b>Câu nêu đặc điểm</b></td><td>Trả lời câu hỏi <b>Thế nào?</b><br><i>Lũy tre làng <u>xanh mướt</u>.</i></td></tr></table><div class="tip">💡 Con đặt câu hỏi “… làm gì?” và “… thế nào?”. Câu hỏi nào nghe hợp thì đó là kiểu câu cần tìm.</div>`},
+ct2:{ten:'Chính tả tuần 19–22',em:'✍️',st:'ct2',html:`<ul><li><b>k, gh, ngh</b> đứng trước <b>e, ê, i</b>: kể, ghế, nghỉ. Trước các chữ khác viết <b>c, g, ng</b>: cá, gà, ngày.</li><li><b>ut / uc:</b> bút, phút, hút · cúc, chúc, xúc</li><li><b>ưt / ưc:</b> mứt, nứt, vứt · sức, thức, bức</li><li><b>iêt / iêc:</b> viết, biết, thời tiết · việc, tiệc, chiếc</li><li><b>uynh / uych:</b> phụ huynh, khuỳnh tay · ngã huỵch, huých tay</li></ul><div class="tip">💡 Con đọc thật chậm phần cuối của tiếng: “việ<b>c</b>” và “viế<b>t</b>”.</div>`}});
+const GN2_ORDER=['mua','dc2','tet','cay','kc2','ct2'];
+/* ---------- luyện hôm nay ---------- */
+S.days=S.days||[];
+const dayKey=k=>{const d=new Date();d.setDate(d.getDate()-k);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function markDay(){const k=dayKey(0);if(!S.days.includes(k)){S.days.push(k);S.days=S.days.slice(-60)}}
+function streak(){let n=0,k=S.days.includes(dayKey(0))?0:1;while(S.days.includes(dayKey(k))){n++;k++}return n}
+/* 4 câu đọc hiểu một bài + 6 câu từ và câu, chính tả; trạm học kì 2 chỉ được trộn vào khi con đã mở trạm đó */
+function dailyRound(){const on=ST2.map(x=>x[0]).filter(id=>S.stars[id]!=null);
+ const P_=[...DE.filter(d=>d.hk2),...LUYENTHEM,...MY];
+ const p=P_[(S.dp||0)%P_.length];S.dp=(S.dp||0)+1;
+ const rd=p.qs().filter(q=>q.k=='mc').slice(0,4).map(q=>({...q,read:p,tp:'doc'}));
+ const h2=shuf(on).slice(0,3),h1=shuf(['tu','cau','dau','phay','ct','von','dien','hoa']);const ids=[...h2,...h1].slice(0,6);
+ return[...rd,...ids.map(id=>({...round(id,1)[0],tp:id}))]}
+function startDay(){save();start('prac','Luyện hôm nay',dailyRound(),{day:1})}
+/* ---------- trang chủ học kì 2 ---------- */
+Object.assign(ICON,{mua:IC('4','#ff8a00',24),dc2:IC('. ?','#a24bd8',20),tet:IC('Tết','#e0453a',16),cay:IC('Cây','#18a058',15),kc2:IC('Câu','#2350d8',16),ct2:IC('ng','#e0457b',20)});
+const nvBtn=(x,i)=>`<button class="st sm" data-nv="${i}"><b>${x[0]}</b><span>${x[1]} · ${countWords(x[2])} chữ</span>${S.nv[i]!=null?`<span class="okt">Lần tốt nhất: ${S.nv[i]} lỗi</span>`:'<span>Chưa luyện</span>'}</button>`;
+const vdBtn=(x,i)=>`<button class="st sm" data-vd="${i}"><b>${x[1]}</b><span>${x[2]}${S.draft[x[0]]&&S.draft[x[0]].some(Boolean)?' · đã viết nháp':''}</span></button>`;
+{const _h=home;home=function(){_h.apply(this,arguments);S.days=S.days||[];
+ $('st2').innerHTML=ST2.map(([id,n,d])=>`<button class="st" data-st="${id}"><span class="ic">${ICON[id]}</span><b>${n}</b>${stars(S.stars[id]||0)}<span>${d}</span></button>`).join('');
+ $('gn2').innerHTML=GN2_ORDER.map(id=>`<button class="st gnc" data-gn="${id}"><span class="ic gne">${GN[id].em}</span><b>${esc(GN[id].ten)}</b><span>Ghi nhớ</span></button>`).join('');
+ $('phieu').innerHTML=DE.map((d,i)=>d.hk2?`<button class="de" data-de="${i}">${d.n}<small>${d.ten}</small>${S.de[i]!=null?`<em>${sc(S.de[i])} điểm</em>`:''}</button>`:'').join('');
+ $('desMy').innerHTML=DE.map((d,i)=>!d.co&&!d.sgk&&!d.hk2?`<button class="de" data-de="${i}">${d.n}<small>${d.ten}</small>${S.de[i]!=null?`<em>${sc(S.de[i])} điểm</em>`:''}</button>`:'').join('');
+ $('nv2').innerHTML=NV.map((x,i)=>i>=NV_HK1?nvBtn(x,i):'').join('');$('nvList').innerHTML=NV.map((x,i)=>i<NV_HK1?nvBtn(x,i):'').join('');
+ $('vd2').innerHTML=VD.map((x,i)=>i>=VD_HK1?vdBtn(x,i):'').join('');$('vdList').innerHTML=VD.map((x,i)=>i<VD_HK1?vdBtn(x,i):'').join('');
+ const all=[...ST,...ST2,...CHUDIEM];$('tot').innerHTML=`${star(1,20)} ${all.reduce((a,x)=>a+(S.stars[x[0]]||0),0)} / ${all.length*3} sao`;
+ const n=streak();$('cd').textContent=n?`Chuỗi ${n} ngày luyện`:'Luyện mỗi ngày một chút nhé!';
+ $('dayN').textContent=S.days.includes(dayKey(0))?'Hôm nay con đã luyện rồi, giỏi lắm! Bấm để luyện thêm':'Đọc một bài ngắn, trả lời câu hỏi rồi luyện từ và câu, khoảng 10 phút'}}
 
 home();
 H&&H.sync('tv',KEY,s=>{Object.assign(S,s);if(!$('home').hidden)home()});
