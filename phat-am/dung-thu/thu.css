@@ -12,3 +12,9 @@ h1 small.thu{font:600 14px/1 Inter,system-ui,sans-serif;vertical-align:middle;ba
 .gy fieldset label{margin:8px 0}
 .gy textarea{width:100%;min-height:84px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
 .gy pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.cai{margin-top:20px}
+.cai ol{padding-left:22px;margin:8px 0}
+.cai li{margin:4px 0}
+.sf{border:2px solid var(--ink);border-radius:12px;padding:12px;margin:12px 0}
+.sf p{margin:0 0 8px}
+.sf a.btn{display:inline-block;text-decoration:none}

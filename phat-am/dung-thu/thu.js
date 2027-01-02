@@ -68,4 +68,42 @@ document.getElementById('gychep').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(van); bao.textContent = 'Đã sao chép. Bạn dán vào tin nhắn gửi cho người mời nhé.'; }
   catch { bao.textContent = 'Máy không cho sao chép tự động. Bạn chọn đoạn dưới đây rồi sao chép nhé.'; }
 });
+
+// Cài lên màn hình chính, và lối mở bằng Safari khi micro không chạy trong app đã cài
+const tuIcon = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const KHOA_CAI = 'dungthu-an-cai';
+
+if (!tuIcon && !doc(KHOA_CAI)) {
+  const o = document.createElement('section');
+  o.className = 'box cai';
+  const dong = '<button class="btn alt" type="button" id="caidong">Để sau</button>';
+  const hien = noi => {
+    o.innerHTML = noi;
+    document.querySelector('main').prepend(o);
+    o.querySelector('#caidong').addEventListener('click', () => { ghi(KHOA_CAI, 1); o.remove(); });
+  };
+  if (ios) hien(`<h2>Cài lên iPhone</h2><ol><li>Mở trang này bằng Safari, bấm nút Chia sẻ.</li><li>Chọn "Thêm vào Màn hình chính", rồi bấm Thêm.</li><li>Từ lần sau mở bằng biểu tượng "Phát âm".</li></ol><p class="tip">Nên cài trước khi học: tiến độ trong app đã cài và trong Safari được lưu riêng.</p>${dong}`);
+  addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    hien(`<h2>Cài lên máy</h2><p>Mở nhanh bằng biểu tượng, không cần tìm lại link.</p><button class="btn" type="button" id="caiok">Cài app</button> ${dong}`);
+    o.querySelector('#caiok').addEventListener('click', async () => { await e.prompt(); o.remove(); });
+  });
+}
+
+if (tuIcon && ios) {
+  const diaChi = location.href.split('#')[0] + '#cham-diem';
+  const s = document.createElement('div');
+  s.className = 'sf';
+  s.innerHTML = `<p><b>Bấm "Đọc và chấm" mà không có điểm?</b> iPhone có thể chặn phần chấm khi mở từ biểu tượng. Bạn mở mục này bằng Safari để chấm nhé. Điểm chấm ở Safari được lưu riêng ở đó.</p><a class="btn" href="x-safari-${diaChi}">Mở bằng Safari</a> <button class="btn alt" type="button">Sao chép link</button><p role="status"></p>`;
+  s.querySelector('button').addEventListener('click', async () => {
+    const bao = s.querySelector('[role=status]');
+    try { await navigator.clipboard.writeText(diaChi); bao.textContent = 'Đã sao chép. Bạn mở Safari rồi dán vào thanh địa chỉ.'; }
+    catch { bao.textContent = diaChi; }
+  });
+  const kq = document.getElementById('scres');
+  kq.before(s);
+  // Chấm được một lần thì phần này không cần nữa
+  new MutationObserver((_, ob) => { if (kq.querySelector('.big')) { s.remove(); ob.disconnect(); } }).observe(kq, {childList: true, subtree: true});
+}
 }

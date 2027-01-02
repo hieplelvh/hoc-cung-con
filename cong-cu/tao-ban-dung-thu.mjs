@@ -20,7 +20,12 @@ thay(/<a href="scots\/">[^<]*<\/a>/, '<a href="#ket-qua">Kết quả và góp ý
 thay(/<a class="scots"[^>]*href="moi-ngay\/">.*?<\/a>\n?/s, '');
 thay(/<a class="scots" href="scots\/">.*?<\/a>\n?/s, '');
 thay(/^\.scots\{.*\n/m, '');
-thay('<script src="../common/tet.js"></script>', '<link rel="stylesheet" href="thu.css">');
+thay('<script src="../common/tet.js"></script>', `<link rel="stylesheet" href="thu.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Phát âm">
+<meta name="theme-color" content="#b8f5d0">`);
 thay(/<meta name="claude:search"[^>]*>/, '<meta name="robots" content="noindex">');
 
 // Tên, đường dẫn, nơi lưu tiến độ riêng
