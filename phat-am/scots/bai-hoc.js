@@ -7,10 +7,15 @@
  * fill:   [câu có ___, đáp án, [2 từ gây nhiễu], nghĩa]
  * story:  lines [câu, nghĩa, hình]; qs [câu hỏi, đáp án, [2 đáp án sai], nghĩa câu hỏi]
  * shop:   [tên, hình] cho trò đi chợ (bỏ trống thì không có trò này); talk: [hỏi, đáp, nghĩa]
+ * Các phần dưới đây có thể bỏ trống, trang sẽ ẩn phần và trò chơi tương ứng:
+ * frames: mẫu câu {t: câu có ___, vi, o: [[từ thay vào, nghĩa]]} cho mục Đặt câu
+ * make:   [câu hỏi, câu trả lời đủ ý, nghĩa câu hỏi] cho trò Trả lời đủ câu (câu trả lời chỉ có một cách xếp đúng)
+ * hear:   [đoạn hội thoại, câu hỏi, đáp án, [2 đáp án sai], nghĩa đoạn]; đáp án bắt đầu bằng @ là tên hình
+ * yn:     [câu mô tả, hình, 1 đúng / 0 sai, giải thích]
  */
 window.BAI = [
 {
-  id: 'pocket-money', t: 'Pocket Money', vi: 'Tiền tiêu vặt', no: 'Bài 2',
+  id: 'pocket-money', t: 'Pocket Money', vi: 'Tiền tiêu vặt', no: 'Bài 2, buổi 28 và 29',
   words: [
     { w: 'buy', ipa: '/baɪ/', vi: 'mua', pic: 'buy', s: 'I want to buy a kite.', sv: 'Con muốn mua một con diều.' },
     { w: 'candy', ipa: '/ˈkændi/', vi: 'kẹo', pic: 'candy', s: 'The candy is sweet.', sv: 'Kẹo rất ngọt.' },
@@ -71,6 +76,44 @@ window.BAI = [
       ['Why does Dee save her money?', 'To buy the doll', ['To buy a bike', 'To buy candy'], 'Dee để dành tiền để làm gì?']
     ]
   },
+  frames: [
+    { t: 'I want to buy ___.', vi: 'Con muốn mua ___.', o: [['candy', 'kẹo'], ['a doll', 'một con búp bê'], ['a purse', 'một cái ví'], ['a kite', 'một con diều'], ['a piggy bank', 'một con heo đất']] },
+    { t: 'The ___ is nine dollars.', vi: '___ giá chín đô la.', o: [['doll', 'Con búp bê'], ['purse', 'Cái ví'], ['kite', 'Con diều'], ['piggy bank', 'Con heo đất']] },
+    { t: 'The money is inside the ___.', vi: 'Tiền ở bên trong ___.', o: [['piggy bank', 'con heo đất'], ['purse', 'cái ví'], ['box', 'cái hộp']] },
+    { t: 'I have ___ dollars.', vi: 'Con có ___ đô la.', o: [['two', 'hai'], ['five', 'năm'], ['nine', 'chín'], ['ten', 'mười']] },
+    { t: 'I need money to buy ___.', vi: 'Con cần tiền để mua ___.', o: [['a bike', 'một chiếc xe đạp'], ['a book', 'một quyển sách'], ['a ball', 'một quả bóng'], ['candy', 'kẹo']] }
+  ],
+  make: [
+    ['What does Dee have?', 'She has a green piggy bank.', 'Dee có gì?'],
+    ['How much money does Dee get?', 'She gets five dollars every week.', 'Dee được bao nhiêu tiền?'],
+    ['Where does Dee put three dollars?', 'She puts them inside the piggy bank.', 'Dee bỏ ba đô la vào đâu?'],
+    ['Where do Dee and Mom go?', 'They ride to the shop.', 'Dee và mẹ đi đâu?'],
+    ['How much is the doll?', 'The doll is nine dollars.', 'Con búp bê giá bao nhiêu?'],
+    ['What does Dee buy?', 'She buys candy at the shop.', 'Dee mua gì?'],
+    ['Who does Dee share the candy with?', 'She shares it with Mike.', 'Dee chia kẹo cho ai?'],
+    ['What will Dee buy next time?', 'She will buy the doll.', 'Lần sau Dee sẽ mua gì?']
+  ],
+  hear: [
+    ['What do you want to buy, Dee? I want to buy candy, please.', 'What does Dee want to buy?', '@candy', ['@doll', '@purse'], 'Con muốn mua gì, Dee? Con muốn mua kẹo ạ.'],
+    ['How much is the kite? It is seven dollars.', 'How much is the kite?', 'Seven dollars', ['Five dollars', 'Nine dollars'], 'Con diều giá bao nhiêu? Bảy đô la.'],
+    ['Where is my money, Mom? It is inside the purse.', 'Where is the money?', '@purse', ['@piggy', '@pocket'], 'Tiền của con đâu mẹ? Ở trong ví.'],
+    ['Do you have a bike, Mike? No, I don’t. I have a kite.', 'What does Mike have?', '@kite', ['@bike', '@jeep'], 'Mike có xe đạp không? Không ạ. Con có con diều.'],
+    ['What time is it, Dad? It is nine. Time for bed.', 'What time is it?', '@nine', ['@five', '@week'], 'Mấy giờ rồi bố? Chín giờ. Đến giờ đi ngủ.'],
+    ['I have ten dollars. The ball is six dollars. I can buy the ball!', 'What can he buy?', '@ball', ['@bike', '@doll'], 'Mình có mười đô la. Quả bóng giá sáu đô la. Mình mua được quả bóng!'],
+    ['Is the doll inside the box? No. The doll is on my bed.', 'Where is the doll?', 'On the bed', ['Inside the box', 'At the shop'], 'Búp bê ở trong hộp à? Không. Búp bê ở trên giường của con.']
+  ],
+  yn: [
+    ['This is a purse.', 'purse', 1, 'Đây là cái ví.'],
+    ['The piggy bank is green.', 'piggyg', 1, 'Heo đất màu xanh lá.'],
+    ['This is a kite.', 'bike', 0, 'Đây là xe đạp: This is a bike.'],
+    ['The ball is inside the box.', 'inside', 1, 'Quả bóng ở bên trong cái hộp.'],
+    ['The purse is green.', 'purse', 0, 'Cái ví màu đỏ: The purse is red.'],
+    ['I can see five bees.', 'bee', 0, 'Chỉ có một con ong: I can see one bee.'],
+    ['The money is inside the pocket.', 'pocket', 1, 'Tiền ở bên trong túi.'],
+    ['This is candy.', 'dollars', 0, 'Đây là tiền đô la: These are dollars.'],
+    ['The doll has brown hair.', 'doll', 1, 'Búp bê có tóc nâu.'],
+    ['This is the number five.', 'nine', 0, 'Đây là số chín: This is the number nine.']
+  ],
   shop: [['doll', 'doll'], ['candy', 'candy'], ['purse', 'purse'], ['piggy bank', 'piggy'], ['kite', 'kite'], ['bike', 'bike'], ['jeep', 'jeep'], ['ball', 'ball'], ['book', 'book']],
   talk: [
     ['What do you want to buy?', 'I want to buy candy.', 'Con muốn mua gì? – Con muốn mua kẹo.'],
