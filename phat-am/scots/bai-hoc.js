@@ -12,10 +12,13 @@
  * make:   [câu hỏi, câu trả lời đủ ý, nghĩa câu hỏi] cho trò Trả lời đủ câu (câu trả lời chỉ có một cách xếp đúng)
  * hear:   [đoạn hội thoại, câu hỏi, đáp án, [2 đáp án sai], nghĩa đoạn]; đáp án bắt đầu bằng @ là tên hình
  * yn:     [câu mô tả, hình, 1 đúng / 0 sai, giải thích]
+ * long:   truyện dài hơn, cùng dạng với story, có trò Đọc truyện dài
+ * tell:   {t, vi, steps} bài kể về mình; steps cùng dạng với frames, ghép lại theo thứ tự thành một đoạn văn
+ * web:    tên bài trên web học của trung tâm, hiện cạnh nút mở web
  */
 window.BAI = [
 {
-  id: 'pocket-money', t: 'Pocket Money', vi: 'Tiền tiêu vặt', no: 'Bài 2, buổi 28 và 29',
+  id: 'pocket-money', t: 'Pocket Money', vi: 'Tiền tiêu vặt', no: 'Bài 2, buổi 28 và 29', web: 'CK English 1-2, Lesson 2',
   words: [
     { w: 'buy', ipa: '/baɪ/', vi: 'mua', pic: 'buy', s: 'I want to buy a kite.', sv: 'Con muốn mua một con diều.' },
     { w: 'candy', ipa: '/ˈkændi/', vi: 'kẹo', pic: 'candy', s: 'The candy is sweet.', sv: 'Kẹo rất ngọt.' },
@@ -74,6 +77,42 @@ window.BAI = [
       ['What does Dee buy at the shop?', 'Candy', ['A doll', 'A purse'], 'Dee mua gì ở cửa hàng?'],
       ['Who does Dee share with?', 'Mike', ['Mom', 'Dad'], 'Dee chia kẹo cho ai?'],
       ['Why does Dee save her money?', 'To buy the doll', ['To buy a bike', 'To buy candy'], 'Dee để dành tiền để làm gì?']
+    ]
+  },
+  long: {
+    t: 'Mike and the Big Kite', vi: 'Mike và con diều lớn',
+    lines: [
+      ['Mike sees a big kite at the shop. “How much is the kite?” he asks. “It is twenty dollars,” says the man.', 'Mike thấy một con diều lớn ở cửa hàng. “Con diều giá bao nhiêu ạ?” bạn ấy hỏi. “Hai mươi đô la,” chú bán hàng nói.', 'kite'],
+      ['At home, Mike opens his piggy bank. He sees five dollars inside. “I need more money,” he says.', 'Về nhà, Mike mở heo đất. Bạn ấy thấy bên trong có năm đô la. “Mình cần thêm tiền,” bạn ấy nói.', 'piggy'],
+      ['Dad smiles. “You can save your pocket money,” he says. “It takes time, but you can do it.”', 'Bố mỉm cười. “Con có thể để dành tiền tiêu vặt,” bố nói. “Sẽ mất thời gian, nhưng con làm được.”', 'pocket'],
+      ['Every week, Mike puts three dollars inside the piggy bank. He does not buy candy.', 'Mỗi tuần, Mike bỏ ba đô la vào heo đất. Bạn ấy không mua kẹo.', 'dollars'],
+      ['After school, Mike helps Dad. They plant seeds together. On Sunday, he helps Mom. They cook together.', 'Sau giờ học, Mike giúp bố. Hai bố con cùng gieo hạt. Chủ nhật, bạn ấy giúp mẹ. Hai mẹ con cùng nấu ăn.', 'seed'],
+      ['One day, his friend Dee is sad. She has no money for lunch. Mike gives her two dollars.', 'Một hôm, bạn Dee buồn. Bạn ấy không có tiền ăn trưa. Mike đưa cho bạn ấy hai đô la.', 'purse'],
+      ['Now Mike has to wait one more week. But he feels happy.', 'Giờ Mike phải đợi thêm một tuần nữa. Nhưng bạn ấy thấy vui.', 'week'],
+      ['After six weeks, Mike has twenty-one dollars. He and Dad ride to the shop. Mike buys the kite!', 'Sau sáu tuần, Mike có hai mươi mốt đô la. Bạn ấy và bố đạp xe đến cửa hàng. Mike mua được con diều!', 'bike'],
+      ['Mike and Dee run with the kite. It goes up, up, up! “Thank you for sharing,” says Dee.', 'Mike và Dee chạy cùng con diều. Diều bay lên cao, cao mãi! “Cảm ơn cậu đã chia sẻ,” Dee nói.', 'kite']
+    ],
+    qs: [
+      ['What does Mike want to buy?', 'A big kite', ['A bike', 'A doll'], 'Mike muốn mua gì?'],
+      ['How much is the kite?', 'Twenty dollars', ['Five dollars', 'Nine dollars'], 'Con diều giá bao nhiêu?'],
+      ['How much does Mike save every week?', 'Three dollars', ['Two dollars', 'Ten dollars'], 'Mỗi tuần Mike để dành bao nhiêu?'],
+      ['What do Mike and Dad do together?', 'They plant seeds', ['They cook', 'They read'], 'Mike và bố cùng làm gì?'],
+      ['When does Mike help Mom?', 'On Sunday', ['On Monday', 'On Friday'], 'Mike giúp mẹ khi nào?'],
+      ['Why is Dee sad?', 'She has no money for lunch', ['She has no kite', 'She has no candy'], 'Vì sao Dee buồn?'],
+      ['How does Mike feel after he helps Dee?', 'Happy', ['Sad', 'Angry'], 'Mike thấy thế nào sau khi giúp Dee?'],
+      ['How long does Mike save his money?', 'Six weeks', ['Two weeks', 'Nine weeks'], 'Mike để dành tiền trong bao lâu?']
+    ]
+  },
+  tell: {
+    t: 'My Day', vi: 'Một ngày của con',
+    steps: [
+      { t: 'I wake up at ___.', vi: 'Con thức dậy lúc ___.', o: [['six', 'sáu giờ'], ['six thirty', 'sáu giờ rưỡi'], ['seven', 'bảy giờ']] },
+      { t: 'I go to school ___.', vi: 'Con đi học ___.', o: [['by motorbike', 'bằng xe máy'], ['by car', 'bằng ô tô'], ['by bike', 'bằng xe đạp'], ['on foot', 'bằng cách đi bộ']] },
+      { t: 'After school, I ___.', vi: 'Sau giờ học, con ___.', o: [['read books', 'đọc sách'], ['ride my bike', 'đi xe đạp'], ['play with my friends', 'chơi với các bạn'], ['do my homework', 'làm bài tập']] },
+      { t: 'At home, I help ___.', vi: 'Ở nhà, con giúp ___.', o: [['my mom', 'mẹ'], ['my dad', 'bố'], ['my grandma', 'bà']] },
+      { t: 'We ___ together.', vi: 'Hai người cùng nhau ___.', o: [['cook', 'nấu ăn'], ['clean the house', 'dọn nhà'], ['wash the dishes', 'rửa bát'], ['water the plants', 'tưới cây']] },
+      { t: 'I save my pocket money to buy ___.', vi: 'Con để dành tiền tiêu vặt để mua ___.', o: [['a book', 'một quyển sách'], ['a ball', 'một quả bóng'], ['a kite', 'một con diều'], ['a bike', 'một chiếc xe đạp']] },
+      { t: 'At night, I ___.', vi: 'Buổi tối, con ___.', o: [['read a story', 'đọc truyện'], ['talk with my family', 'nói chuyện với cả nhà'], ['go to bed at nine', 'đi ngủ lúc chín giờ']] }
     ]
   },
   frames: [
